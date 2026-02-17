@@ -66,6 +66,11 @@
         </div>
       </div>
 
+      <!-- Refund Complaints -->
+      <h3 class="section-title">Refund Complaints</h3>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">When a renter reports a broken or unavailable item, you must issue a full refund. The admin will verify refunds.</p>
+      <div id="refund-complaints-list" class="rental-list" data-testid="list-refund-complaints"></div>
+
       <h3 class="section-title">Your Listed Items</h3>
       <p class="dashboard-desc" style="margin-bottom:0.75rem;">Click Edit to change price or image. Pay the listing fee to keep items active. Listings expire after 30 days.</p>
       <div id="owner-items-list" class="rental-list" data-testid="list-owner-items"></div>
@@ -89,6 +94,23 @@
           </div>
           <p id="edit-msg" data-testid="text-edit-msg" class="form-msg"></p>
         </form>
+      </div>
+    </div>
+
+    <!-- Refund Confirmation Modal -->
+    <div id="refund-modal" class="modal-overlay" style="display:none;" data-testid="modal-refund">
+      <div class="modal-card" data-testid="card-refund-modal">
+        <h3 style="color:#dc2626;">Issue Full Refund</h3>
+        <p id="refund-info" data-testid="text-refund-info" style="margin-bottom:0.5rem;"></p>
+        <div class="refund-warning" data-testid="text-refund-warning">
+          <strong>This will issue a full refund of <span id="refund-amount" data-testid="text-refund-amount"></span> AED to the renter.</strong>
+          <p>The admin team will verify this refund has been processed.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-danger" id="btn-confirm-refund" data-testid="button-confirm-refund" onclick="confirmRefund()">Confirm Refund</button>
+          <button class="btn btn-outline" data-testid="button-cancel-refund" onclick="closeRefundModal()">Cancel</button>
+        </div>
+        <p id="refund-msg" data-testid="text-refund-msg" class="form-msg"></p>
       </div>
     </div>
 
@@ -393,9 +415,109 @@
         }, 1000);
       }
 
+      // -- Refund complaints --
+      var refundingId = null;
+
+      function loadRefundComplaints() {
+        var listEl = document.getElementById("refund-complaints-list");
+        var refundRequests = [];
+        try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+
+        if (refundRequests.length === 0) {
+          listEl.innerHTML = '<p class="empty-text">No refund complaints. Your renters are happy!</p>';
+          return;
+        }
+
+        var html = "";
+        for (var i = refundRequests.length - 1; i >= 0; i--) {
+          var req = refundRequests[i];
+          var statusClass = req.refundStatus === "Refunded" ? "badge-green" : "badge-red";
+          var statusText = req.refundStatus === "Refunded" ? "Refunded" : "Refund Pending";
+
+          html += '<div class="refund-complaint-card" data-testid="refund-' + req.id + '">';
+          html += '  <div class="refund-complaint-info">';
+          html += '    <strong>Complaint from ' + req.renter + '</strong>';
+          html += '    <p>Items: ' + req.items + ' &middot; ' + req.total + ' AED &middot; ' + req.date + '</p>';
+          html += '    <p class="refund-reason">Reason: ' + req.reason + '</p>';
+          if (req.details) {
+            html += '    <p class="refund-details">"' + req.details + '"</p>';
+          }
+          html += '    <span class="badge ' + statusClass + '" data-testid="badge-refund-status-' + req.id + '">' + statusText + '</span>';
+          if (req.refundStatus === "Refunded") {
+            html += '    <p class="refund-done-info">Refunded on ' + req.refundDate + '</p>';
+          }
+          html += '  </div>';
+
+          if (req.refundStatus === "Pending") {
+            html += '  <div class="refund-complaint-actions">';
+            html += '    <button class="btn btn-danger btn-sm" data-testid="button-issue-refund-' + req.id + '" onclick="openRefundModal(\'' + req.id + '\')">Issue Refund</button>';
+            html += '  </div>';
+          }
+
+          html += '</div>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function openRefundModal(refundId) {
+        refundingId = refundId;
+        var refundRequests = [];
+        try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+
+        var req = null;
+        for (var i = 0; i < refundRequests.length; i++) {
+          if (refundRequests[i].id === refundId) { req = refundRequests[i]; break; }
+        }
+        if (!req) return;
+
+        document.getElementById("refund-info").textContent = "Renter: " + req.renter + " — Items: " + req.items;
+        document.getElementById("refund-amount").textContent = req.total;
+        document.getElementById("refund-msg").textContent = "";
+        document.getElementById("refund-modal").style.display = "flex";
+      }
+
+      function closeRefundModal() {
+        document.getElementById("refund-modal").style.display = "none";
+        refundingId = null;
+      }
+
+      function confirmRefund() {
+        if (!refundingId) return;
+
+        var btn = document.getElementById("btn-confirm-refund");
+        btn.disabled = true;
+        btn.textContent = "Processing...";
+
+        setTimeout(function() {
+          var refundRequests = [];
+          try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+
+          for (var i = 0; i < refundRequests.length; i++) {
+            if (refundRequests[i].id === refundingId) {
+              refundRequests[i].refundStatus = "Refunded";
+              refundRequests[i].refundedBy = getName();
+              refundRequests[i].refundDate = new Date().toLocaleDateString();
+              break;
+            }
+          }
+
+          localStorage.setItem("refundRequests", JSON.stringify(refundRequests));
+
+          btn.disabled = false;
+          btn.textContent = "Confirm Refund";
+          document.getElementById("refund-msg").textContent = "Refund issued successfully! The admin will verify this.";
+          document.getElementById("refund-msg").className = "form-msg success";
+
+          loadRefundComplaints();
+
+          setTimeout(function() { closeRefundModal(); }, 1200);
+        }, 1000);
+      }
+
       // Init
       loadOwnerItems();
       renderOwnerItems();
+      loadRefundComplaints();
     </script>
   </body>
 </html>

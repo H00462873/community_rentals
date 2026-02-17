@@ -1169,6 +1169,86 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ===========================
+   REFUND SYSTEM
+   =========================== */
+.refund-complaint-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.refund-complaint-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.refund-complaint-info strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.refund-complaint-info p {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 0.15rem;
+}
+
+.refund-reason {
+  color: #b45309 !important;
+  font-weight: 500;
+}
+
+.refund-details {
+  font-style: italic;
+  color: #475569 !important;
+}
+
+.refund-done-info {
+  font-size: 0.78rem;
+  color: #15803d !important;
+  margin-top: 0.25rem;
+}
+
+.refund-complaint-actions {
+  flex-shrink: 0;
+}
+
+.refund-warning {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: #991b1b;
+}
+
+.refund-warning p {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: #7f1d1d;
+}
+
+.refund-amount-tag {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-left: 0.25rem;
+}
+
+.order-refund-info {
+  font-size: 0.78rem;
+  color: #15803d;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* ===========================
    RESPONSIVE
    =========================== */
 @media (max-width: 600px) {

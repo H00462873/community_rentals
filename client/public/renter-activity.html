@@ -191,6 +191,16 @@
             html += '    <p class="order-dispute-info" data-testid="text-dispute-info-' + order.id + '">Dispute: ' + order.disputeReason + '</p>';
           }
 
+          // Check if refund was issued for this order
+          var refundRequests = [];
+          try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+          for (var r = 0; r < refundRequests.length; r++) {
+            if (refundRequests[r].orderId === order.id && refundRequests[r].refundStatus === "Refunded") {
+              html += '    <p class="order-refund-info" data-testid="text-refund-info-' + order.id + '">Refund of ' + refundRequests[r].total + ' AED issued on ' + refundRequests[r].refundDate + '</p>';
+              break;
+            }
+          }
+
           html += '  </div>';
 
           // Action buttons for active orders only
@@ -278,18 +288,48 @@
         var orders = [];
         try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
 
+        var matchedOrder = null;
         for (var i = 0; i < orders.length; i++) {
           if (orders[i].id === disputeOrderId) {
             orders[i].status = "Dispute Raised";
             orders[i].disputeReason = reason;
             orders[i].disputeDetails = details;
+            matchedOrder = orders[i];
             break;
           }
         }
 
         localStorage.setItem("orders", JSON.stringify(orders));
 
-        document.getElementById("dispute-msg").textContent = "Dispute submitted! Our admin team will review it.";
+        // Create a refund request so owner and admin can see it
+        if (matchedOrder) {
+          var itemNames = [];
+          for (var n = 0; n < matchedOrder.items.length; n++) {
+            itemNames.push(findItemName(matchedOrder.items[n]));
+          }
+
+          var refundRequests = [];
+          try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+
+          refundRequests.push({
+            id: "ref-" + Date.now(),
+            orderId: matchedOrder.id,
+            renter: getName(),
+            renterEmail: getEmail(),
+            items: itemNames.join(", "),
+            total: matchedOrder.total,
+            reason: reason,
+            details: details,
+            date: new Date().toLocaleDateString(),
+            refundStatus: "Pending",
+            refundedBy: null,
+            refundDate: null
+          });
+
+          localStorage.setItem("refundRequests", JSON.stringify(refundRequests));
+        }
+
+        document.getElementById("dispute-msg").textContent = "Dispute submitted! The owner and admin have been notified.";
         document.getElementById("dispute-msg").className = "form-msg success";
 
         // Refresh list immediately behind modal, then close modal after short delay

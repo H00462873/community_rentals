@@ -230,10 +230,46 @@
         localStorage.setItem("adminItemsList", JSON.stringify(adminItems));
       }
 
-      // Render disputes
+      // Render disputes with refund status
       function renderDisputes() {
         var listEl = document.getElementById("disputes-list");
         var openCount = 0;
+
+        // Load refund requests to show refund status
+        var refundRequests = [];
+        try { refundRequests = JSON.parse(localStorage.getItem("refundRequests")) || []; } catch(e) {}
+
+        // Merge renter-submitted disputes into the admin disputes list
+        for (var r = 0; r < refundRequests.length; r++) {
+          var req = refundRequests[r];
+          var alreadyExists = false;
+          for (var x = 0; x < disputes.length; x++) {
+            if (disputes[x].refundId === req.id) { alreadyExists = true; break; }
+          }
+          if (!alreadyExists) {
+            disputes.push({
+              id: "rd-" + req.id,
+              refundId: req.id,
+              title: "Refund request: " + req.reason,
+              renter: req.renter,
+              owner: "Item Owner",
+              item: req.items,
+              status: "Open",
+              description: req.details || req.reason,
+              refundStatus: req.refundStatus,
+              refundAmount: req.total
+            });
+          } else {
+            // Update existing entry's refund status
+            for (var y = 0; y < disputes.length; y++) {
+              if (disputes[y].refundId === req.id) {
+                disputes[y].refundStatus = req.refundStatus;
+                break;
+              }
+            }
+          }
+        }
+        saveDisputes();
 
         if (disputes.length === 0) {
           listEl.innerHTML = '<p class="empty-text">No disputes to show.</p>';
@@ -253,6 +289,24 @@
           html += '      <p>Item: ' + d.item + ' &middot; Renter: ' + d.renter + ' vs Owner: ' + d.owner + '</p>';
           html += '      <p style="margin-top:0.25rem;">' + d.description + '</p>';
           html += '      <span class="badge ' + statusClass + '" style="margin-top:0.35rem;">' + d.status + '</span>';
+
+          // Show refund status if this dispute has a refund request
+          if (d.refundId || d.refundStatus) {
+            var refundBadgeClass = "";
+            var refundText = "";
+            if (d.refundStatus === "Refunded") {
+              refundBadgeClass = "badge-green";
+              refundText = "Refund Issued";
+            } else {
+              refundBadgeClass = "badge-red";
+              refundText = "Refund Pending";
+            }
+            html += ' <span class="badge ' + refundBadgeClass + '" data-testid="badge-admin-refund-' + d.id + '" style="margin-left:0.35rem;">' + refundText + '</span>';
+            if (d.refundAmount) {
+              html += ' <span class="refund-amount-tag" data-testid="text-admin-refund-amount-' + d.id + '">(' + d.refundAmount + ' AED)</span>';
+            }
+          }
+
           html += '    </div>';
           if (d.status === "Open") {
             html += '    <div class="dispute-actions">';

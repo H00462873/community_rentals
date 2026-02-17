@@ -16,8 +16,8 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - `client/public/js/app.js` - Home page logic (items display, search, category filters, cart, checkout)
 - `client/public/login.html` - Login page with demo accounts
 - `client/public/renter-activity.html` - Renter dashboard with order history, raise disputes, cancel rentals (role-protected)
-- `client/public/owner-dashboard.html` - Owner dashboard with edit/delete items, listing fee management (role-protected)
-- `client/public/admin.html` - Admin panel with disputes + moderation, items grouped by category (role-protected)
+- `client/public/owner-dashboard.html` - Owner dashboard with edit/delete items, listing fee management, refund complaints (role-protected)
+- `client/public/admin.html` - Admin panel with disputes + moderation, items grouped by category, refund verification (role-protected)
 - `client/src/main.js` - Intentionally empty (legacy file, app uses public/js/ instead)
 
 ## Demo Accounts
@@ -33,8 +33,8 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - Add new rental items (owner/admin only)
 - Categories: Tools, Electronics, Camping, Party, Misc
 - **Renter**: Cart system (add/remove items), checkout with rental duration and demo payment form, order history, raise disputes, cancel rentals (no refund policy)
-- **Owner**: Edit items (price, image via modal), delete own listings, listing fee system (50 AED/month Electronics, 25 AED/month others), 30-day listing expiry, pay in advance
-- **Admin**: Resolve/dismiss disputes, delete any listing (moderation), listings organized by category with filter buttons
+- **Owner**: Edit items (price, image via modal), delete own listings, listing fee system (50 AED/month Electronics, 25 AED/month others), 30-day listing expiry, pay in advance, view refund complaints and issue refunds
+- **Admin**: Resolve/dismiss disputes, delete any listing (moderation), listings organized by category with filter buttons, verify refund status on disputes
 
 ## Listing Fee System
 - Electronics category: 50 AED per month
@@ -43,6 +43,13 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - Owners can pay in advance (multiple months) to extend
 - Expired listings show red status; expiring soon (<=7 days) shows warning
 - Fee payment via modal with simulated processing
+
+## Refund System
+- When a renter raises a dispute (broken item, unavailable, etc.), a refund request is created
+- Owner sees refund complaints on their dashboard with "Issue Refund" button
+- Owner can confirm full refund via modal (simulated processing)
+- Admin can see refund status on each dispute: "Refund Pending" (red) or "Refund Issued" (green)
+- Renter sees refund confirmation on their order history once processed
 
 ## Renter Post-Checkout Actions
 - Raise Dispute: Select reason (damaged, not as described, missing parts, late delivery, other) + details
@@ -57,6 +64,7 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - `ownerItems` - Owner's item list with edits and paidUntil dates
 - `adminDisputes` - Dispute states
 - `adminItemsList` - Admin's view of all items
+- `refundRequests` - Shared refund requests (created by renter, updated by owner, viewed by admin)
 
 ## User Preferences
 - NO frameworks (no React, no Vue, etc.)
