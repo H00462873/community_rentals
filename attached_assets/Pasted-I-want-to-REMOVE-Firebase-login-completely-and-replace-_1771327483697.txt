@@ -1,0 +1,73 @@
+I want to REMOVE Firebase login completely and replace it with a very simple DEMO login.
+
+IMPORTANT:
+- Do not use Firebase at all.
+- Do not use any database.
+- Use only HTML, CSS, and vanilla JavaScript.
+- Keep code very easy and beginner friendly with short comments.
+
+GOAL:
+- When user clicks "Sign In" on the home page, it opens login.html.
+- User can sign in using made-up demo accounts.
+- After login, save login info in localStorage.
+- Show different pages based on role: renter, owner, admin.
+- Add a logout button.
+
+DEMO ACCOUNTS:
+1) renter@demo.com  password: 123456  role: renter
+2) owner@demo.com   password: 123456  role: owner
+3) admin@demo.com   password: 123456  role: admin
+
+PAGES:
+- home.html (already exists) = public browse page
+- login.html (create this if missing)
+- renter-activity.html (create simple page if missing)
+- owner-dashboard.html (create simple page if missing)
+- admin.html (create simple page if missing)
+
+WHAT TO CHANGE:
+1) home.html
+- The "Sign In" button should link to login.html
+- Navbar should show:
+  - "Sign In" if not logged in
+  - "Logout" if logged in
+  - Show role links only if logged in:
+    - renter: "My Rentals" -> renter-activity.html
+    - owner: "Owner Dashboard" -> owner-dashboard.html
+    - admin: "Admin Panel" -> admin.html
+
+2) login.html
+- Simple form: email + password
+- On submit: check against demo accounts list in JavaScript
+- If match:
+  - localStorage.setItem("isLoggedIn","true")
+  - localStorage.setItem("role", role)
+  - localStorage.setItem("email", email)
+  - Redirect:
+    - renter -> home.html
+    - owner -> owner-dashboard.html
+    - admin -> admin.html
+- If not match: show easy error message.
+
+3) Add a file js/auth.js
+- Put all shared auth functions there:
+  - getRole()
+  - isLoggedIn()
+  - requireLogin() (redirect to login.html if not logged in)
+  - logout() (clear localStorage and go home.html)
+  - updateNavbar() (hide/show buttons based on role)
+
+4) Add role protection:
+- renter-activity.html should only open if role is renter
+- owner-dashboard.html only if role is owner
+- admin.html only if role is admin
+If wrong role, redirect to home.html.
+
+DESIGN:
+- Keep the same colors and style as the current site.
+- Make login page look clean and simple.
+- Add small note on login page: "Demo accounts only".
+
+OUTPUT:
+- Create/modify the files and make sure everything works without Firebase.
+- Remove any Firebase imports/scripts that break the pages.

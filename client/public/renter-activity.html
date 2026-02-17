@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Rentals - Community Rentals</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+
+    <!-- Nav -->
+    <nav class="navbar" data-testid="navbar">
+      <div class="nav-inner">
+        <a href="/" class="logo" data-testid="link-home">Community Rentals</a>
+        <div class="nav-buttons">
+          <a href="/renter-activity.html" class="btn btn-outline" data-testid="link-my-rentals">My Rentals</a>
+          <div class="user-info" id="user-info" data-testid="user-info">
+            <span id="user-name" data-testid="text-username"></span>
+            <button class="btn btn-outline btn-sm" data-testid="button-logout" onclick="logout()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page" data-testid="page-renter-activity">
+      <h2>My Rental Activity</h2>
+
+      <div class="dashboard-card" data-testid="card-renter-summary">
+        <h3>Welcome, <span id="renter-name" data-testid="text-renter-name"></span>!</h3>
+        <p class="dashboard-desc">Here you can track your rental history and current bookings.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stat-card" data-testid="card-stat-active">
+          <p class="stat-number">2</p>
+          <p class="stat-label">Active Rentals</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-past">
+          <p class="stat-number">5</p>
+          <p class="stat-label">Past Rentals</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-saved">
+          <p class="stat-number">350</p>
+          <p class="stat-label">AED Saved</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">Current Rentals</h3>
+      <div class="rental-list" data-testid="list-current-rentals">
+        <div class="rental-item" data-testid="rental-item-1">
+          <div class="rental-info">
+            <strong>Camping Tent (4 Person)</strong>
+            <p>From: Maryam &middot; 15 AED/day</p>
+            <span class="badge badge-green">Active - Due Feb 20</span>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="rental-item-2">
+          <div class="rental-info">
+            <strong>Bluetooth Speaker</strong>
+            <p>From: Layla &middot; 15 AED/day</p>
+            <span class="badge badge-green">Active - Due Feb 22</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Past Rentals</h3>
+      <div class="rental-list" data-testid="list-past-rentals">
+        <div class="rental-item" data-testid="rental-past-1">
+          <div class="rental-info">
+            <strong>Power Drill Set</strong>
+            <p>From: Ali &middot; 3 days &middot; 30 AED total</p>
+            <span class="badge">Returned</span>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="rental-past-2">
+          <div class="rental-info">
+            <strong>Projector</strong>
+            <p>From: Sara &middot; 2 days &middot; 60 AED total</p>
+            <span class="badge">Returned</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+      <p>Community Rentals &mdash; Share more, buy less.</p>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      // Only renters can see this page
+      requireRole("renter");
+      document.getElementById("renter-name").textContent = getName();
+      document.getElementById("user-name").textContent = getName();
+    </script>
+  </body>
+</html>

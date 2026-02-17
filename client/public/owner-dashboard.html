@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Dashboard - Community Rentals</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+
+    <!-- Nav -->
+    <nav class="navbar" data-testid="navbar">
+      <div class="nav-inner">
+        <a href="/" class="logo" data-testid="link-home">Community Rentals</a>
+        <div class="nav-buttons">
+          <a href="/owner-dashboard.html" class="btn btn-outline" data-testid="link-owner-dashboard">Owner Dashboard</a>
+          <div class="user-info" id="user-info" data-testid="user-info">
+            <span id="user-name" data-testid="text-username"></span>
+            <button class="btn btn-outline btn-sm" data-testid="button-logout" onclick="logout()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page" data-testid="page-owner-dashboard">
+      <h2>Owner Dashboard</h2>
+
+      <div class="dashboard-card" data-testid="card-owner-summary">
+        <h3>Welcome, <span id="owner-name" data-testid="text-owner-name"></span>!</h3>
+        <p class="dashboard-desc">Manage your listed items and track rental income.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stat-card" data-testid="card-stat-listed">
+          <p class="stat-number">4</p>
+          <p class="stat-label">Listed Items</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-rented">
+          <p class="stat-number">2</p>
+          <p class="stat-label">Currently Rented</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-income">
+          <p class="stat-number">520</p>
+          <p class="stat-label">AED Earned</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">Your Listed Items</h3>
+      <div class="rental-list" data-testid="list-owner-items">
+        <div class="rental-item" data-testid="owner-item-1">
+          <div class="rental-info">
+            <strong>Camping Tent (4 Person)</strong>
+            <p>15 AED/day</p>
+            <span class="badge badge-green">Rented Out</span>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="owner-item-2">
+          <div class="rental-info">
+            <strong>Mountain Bike</strong>
+            <p>25 AED/day</p>
+            <span class="badge">Available</span>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="owner-item-3">
+          <div class="rental-info">
+            <strong>Portable BBQ Grill</strong>
+            <p>18 AED/day</p>
+            <span class="badge badge-green">Rented Out</span>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="owner-item-4">
+          <div class="rental-info">
+            <strong>Cooler Box (50L)</strong>
+            <p>12 AED/day</p>
+            <span class="badge">Available</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Recent Activity</h3>
+      <div class="rental-list" data-testid="list-owner-activity">
+        <div class="rental-item" data-testid="activity-1">
+          <div class="rental-info">
+            <strong>Tent rented by Renter User</strong>
+            <p>Feb 15 - Feb 20 &middot; 75 AED</p>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="activity-2">
+          <div class="rental-info">
+            <strong>BBQ Grill rented by Ahmed</strong>
+            <p>Feb 12 - Feb 14 &middot; 36 AED</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+      <p>Community Rentals &mdash; Share more, buy less.</p>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      // Only owners can see this page
+      requireRole("owner");
+      document.getElementById("owner-name").textContent = getName();
+      document.getElementById("user-name").textContent = getName();
+    </script>
+  </body>
+</html>

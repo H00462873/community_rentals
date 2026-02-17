@@ -16,14 +16,21 @@
     <!-- ========== TOP NAV BAR ========== -->
     <nav class="navbar" data-testid="navbar">
       <div class="nav-inner">
-        <a href="#" class="logo" data-testid="link-home" onclick="showPage('home')">Community Rentals</a>
+        <a href="/" class="logo" data-testid="link-home">Community Rentals</a>
         <div class="nav-buttons">
-          <button class="btn btn-outline" id="btn-my-items" data-testid="button-my-items" onclick="showPage('my-items')" style="display:none;">My Items</button>
-          <button class="btn btn-primary" id="btn-add" data-testid="button-add-item" onclick="showPage('add')" style="display:none;">+ List Item</button>
-          <button class="btn btn-primary" id="btn-login" data-testid="button-login" onclick="loginWithGoogle()">Sign In</button>
+          <!-- Role-specific links (hidden by default) -->
+          <a href="/renter-activity.html" class="btn btn-outline" id="nav-renter-link" data-testid="link-my-rentals" style="display:none;">My Rentals</a>
+          <a href="/owner-dashboard.html" class="btn btn-outline" id="nav-owner-link" data-testid="link-owner-dashboard" style="display:none;">Owner Dashboard</a>
+          <a href="/admin.html" class="btn btn-outline" id="nav-admin-link" data-testid="link-admin-panel" style="display:none;">Admin Panel</a>
+
+          <button class="btn btn-outline" id="btn-my-items" data-testid="button-my-items" onclick="showMyItems()" style="display:none;">My Items</button>
+          <button class="btn btn-primary" id="btn-add" data-testid="button-add-item" onclick="showAddForm()" style="display:none;">+ List Item</button>
+
+          <!-- Sign in / user info -->
+          <a href="/login.html" class="btn btn-primary" id="btn-login" data-testid="button-login">Sign In</a>
           <div class="user-info" id="user-info" data-testid="user-info" style="display:none;">
             <span id="user-name" data-testid="text-username"></span>
-            <button class="btn btn-outline btn-sm" id="btn-logout" data-testid="button-logout" onclick="logoutUser()">Log Out</button>
+            <button class="btn btn-outline btn-sm" id="btn-logout" data-testid="button-logout" onclick="logout()">Log Out</button>
           </div>
         </div>
       </div>
@@ -64,7 +71,7 @@
 
     <!-- ========== ITEM DETAIL PAGE ========== -->
     <main id="page-detail" class="page" style="display:none;" data-testid="page-detail">
-      <button class="btn btn-outline back-btn" data-testid="button-back" onclick="showPage('home')">&larr; Back</button>
+      <button class="btn btn-outline back-btn" data-testid="button-back" onclick="goHome()">&larr; Back</button>
       <div class="detail-card" data-testid="card-item-detail">
         <img id="detail-img" data-testid="img-detail" class="detail-img" src="" alt="" />
         <div class="detail-body">
@@ -80,6 +87,7 @@
 
     <!-- ========== ADD ITEM PAGE ========== -->
     <main id="page-add" class="page" style="display:none;" data-testid="page-add">
+      <button class="btn btn-outline back-btn" data-testid="button-back-add" onclick="goHome()">&larr; Back</button>
       <h2>List a New Item</h2>
       <form id="add-form" class="add-form" data-testid="form-add-item" onsubmit="submitItem(event)">
         <label for="inp-title">Item Name</label>
@@ -112,21 +120,14 @@
       </form>
     </main>
 
-    <!-- ========== MY ITEMS PAGE ========== -->
-    <main id="page-my-items" class="page" style="display:none;" data-testid="page-my-items">
-      <h2>My Listed Items</h2>
-      <div id="my-items-grid" class="items-grid" data-testid="my-items-grid">
-        <p class="loading-text">Loading your items...</p>
-      </div>
-    </main>
-
     <!-- ========== FOOTER ========== -->
     <footer class="footer" data-testid="footer">
       <p>Community Rentals &mdash; Share more, buy less.</p>
     </footer>
 
     <div id="root"></div>
-    <!-- App Script -->
-    <script type="module" src="/src/main.js"></script>
+    <!-- Scripts (plain JS, no frameworks) -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
   </body>
 </html>

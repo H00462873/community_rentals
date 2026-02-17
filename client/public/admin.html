@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Community Rentals</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+
+    <!-- Nav -->
+    <nav class="navbar" data-testid="navbar">
+      <div class="nav-inner">
+        <a href="/" class="logo" data-testid="link-home">Community Rentals</a>
+        <div class="nav-buttons">
+          <a href="/admin.html" class="btn btn-outline" data-testid="link-admin-panel">Admin Panel</a>
+          <div class="user-info" id="user-info" data-testid="user-info">
+            <span id="user-name" data-testid="text-username"></span>
+            <button class="btn btn-outline btn-sm" data-testid="button-logout" onclick="logout()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page" data-testid="page-admin">
+      <h2>Admin Panel</h2>
+
+      <div class="dashboard-card" data-testid="card-admin-summary">
+        <h3>Welcome, <span id="admin-name" data-testid="text-admin-name"></span>!</h3>
+        <p class="dashboard-desc">Manage users, items, and platform settings.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stat-card" data-testid="card-stat-users">
+          <p class="stat-number">3</p>
+          <p class="stat-label">Total Users</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-items">
+          <p class="stat-number">25</p>
+          <p class="stat-label">Total Items</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-rentals">
+          <p class="stat-number">12</p>
+          <p class="stat-label">Total Rentals</p>
+        </div>
+        <div class="stat-card" data-testid="card-stat-revenue">
+          <p class="stat-number">1,480</p>
+          <p class="stat-label">AED Revenue</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">All Users</h3>
+      <div class="admin-table-wrap" data-testid="table-users">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-testid="row-user-1">
+              <td>renter@demo.com</td>
+              <td>Renter User</td>
+              <td><span class="badge">renter</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-2">
+              <td>owner@demo.com</td>
+              <td>Owner User</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-3">
+              <td>admin@demo.com</td>
+              <td>Admin User</td>
+              <td><span class="badge" style="background:#fef3c7;color:#92400e;">admin</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title">Recent Platform Activity</h3>
+      <div class="rental-list" data-testid="list-admin-activity">
+        <div class="rental-item" data-testid="admin-activity-1">
+          <div class="rental-info">
+            <strong>New rental: Camping Tent</strong>
+            <p>Renter User rented from Owner User &middot; Feb 15</p>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="admin-activity-2">
+          <div class="rental-info">
+            <strong>New item listed: Drone with Camera</strong>
+            <p>Posted by Youssef &middot; Feb 14</p>
+          </div>
+        </div>
+        <div class="rental-item" data-testid="admin-activity-3">
+          <div class="rental-info">
+            <strong>New user registered: Renter User</strong>
+            <p>renter@demo.com &middot; Feb 10</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+      <p>Community Rentals &mdash; Share more, buy less.</p>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      // Only admins can see this page
+      requireRole("admin");
+      document.getElementById("admin-name").textContent = getName();
+      document.getElementById("user-name").textContent = getName();
+    </script>
+  </body>
+</html>
