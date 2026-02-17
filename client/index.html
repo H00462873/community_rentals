@@ -108,23 +108,62 @@
           <button class="btn btn-primary" data-testid="button-checkout" onclick="startCheckout()">Proceed to Checkout</button>
         </div>
 
-        <!-- Checkout form -->
+        <!-- Checkout form (2 steps: rental days, then payment) -->
         <div id="checkout-section" class="checkout-card" style="display:none;" data-testid="section-checkout">
-          <h3>Checkout</h3>
-          <form onsubmit="confirmCheckout(event)">
-            <label for="checkout-days">How many days do you want to rent?</label>
-            <input type="number" id="checkout-days" data-testid="input-checkout-days" min="1" placeholder="e.g. 3" required />
-            <button type="submit" class="btn btn-primary btn-full" data-testid="button-confirm-checkout" style="margin-top:0.75rem;">Confirm Rental</button>
-            <p id="checkout-msg" data-testid="text-checkout-msg" class="form-msg"></p>
-          </form>
+
+          <!-- Step 1: Rental duration -->
+          <div id="rental-step" data-testid="step-rental">
+            <h3>Step 1: Rental Duration</h3>
+            <form onsubmit="goToPayment(event)">
+              <label for="checkout-days">How many days do you want to rent?</label>
+              <input type="number" id="checkout-days" data-testid="input-checkout-days" min="1" placeholder="e.g. 3" required />
+              <button type="submit" class="btn btn-primary btn-full" data-testid="button-go-to-payment" style="margin-top:0.75rem;">Continue to Payment</button>
+              <p id="checkout-msg" data-testid="text-checkout-msg" class="form-msg"></p>
+            </form>
+          </div>
+
+          <!-- Step 2: Payment details -->
+          <div id="payment-step" style="display:none;" data-testid="step-payment">
+            <h3>Step 2: Payment</h3>
+            <div class="payment-summary" data-testid="payment-summary">
+              <p><span id="payment-count" data-testid="text-payment-count"></span> item(s) for <span id="payment-days" data-testid="text-payment-days"></span> day(s)</p>
+              <p class="payment-amount">Total: <strong><span id="payment-total" data-testid="text-payment-total"></span> AED</strong></p>
+            </div>
+
+            <form onsubmit="confirmCheckout(event)">
+              <label for="card-name">Name on Card</label>
+              <input type="text" id="card-name" data-testid="input-card-name" placeholder="e.g. Ali Mohammed" required />
+
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" data-testid="input-card-number" placeholder="1234 5678 9012 3456" inputmode="numeric" oninput="formatCardNumber(this)" required />
+
+              <div class="card-row">
+                <div class="card-field">
+                  <label for="card-expiry">Expiry Date</label>
+                  <input type="text" id="card-expiry" data-testid="input-card-expiry" placeholder="MM/YY" inputmode="numeric" oninput="formatExpiry(this)" required />
+                </div>
+                <div class="card-field">
+                  <label for="card-cvv">CVV</label>
+                  <input type="text" id="card-cvv" data-testid="input-card-cvv" placeholder="123" inputmode="numeric" oninput="formatCvv(this)" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="btn-pay" data-testid="button-pay-now" style="margin-top:0.75rem;">Pay Now</button>
+              <button type="button" class="btn btn-outline btn-full" data-testid="button-back-to-rental" onclick="backToRentalStep()" style="margin-top:0.5rem;">Back</button>
+              <p id="payment-msg" data-testid="text-payment-msg" class="form-msg"></p>
+            </form>
+
+            <p class="demo-notice" data-testid="text-demo-notice">This is a demo. No real charges will be made.</p>
+          </div>
         </div>
       </div>
 
       <!-- Success message -->
       <div id="checkout-success" class="success-card" style="display:none;" data-testid="card-checkout-success">
-        <h3>Rental Confirmed!</h3>
+        <h3>Payment Successful!</h3>
         <p><span id="success-count" data-testid="text-success-count"></span> item(s) rented for <span id="success-days" data-testid="text-success-days"></span> day(s)</p>
-        <p class="detail-price">Total: <span id="success-total" data-testid="text-success-total"></span> AED</p>
+        <p class="detail-price">Total Paid: <span id="success-total" data-testid="text-success-total"></span> AED</p>
+        <p class="checkout-note">Card ending in <strong>****<span id="success-card" data-testid="text-success-card"></span></strong></p>
         <p class="checkout-note">The owner(s) will be notified. You can view this in My Rentals.</p>
         <button class="btn btn-primary" data-testid="button-back-home" onclick="goHome(); renderItems();">Back to Home</button>
       </div>

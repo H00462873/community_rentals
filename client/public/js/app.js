@@ -258,9 +258,13 @@ function findItem(id) {
 
 function startCheckout() {
   document.getElementById("checkout-section").style.display = "block";
+  document.getElementById("payment-step").style.display = "none";
+  document.getElementById("rental-step").style.display = "block";
+  document.getElementById("checkout-msg").textContent = "";
 }
 
-function confirmCheckout(event) {
+// Step 1: Validate rental days, calculate total, then show payment form
+function goToPayment(event) {
   event.preventDefault();
   var days = parseInt(document.getElementById("checkout-days").value, 10);
   if (!days || days < 1) {
@@ -269,6 +273,7 @@ function confirmCheckout(event) {
     return;
   }
 
+  // Calculate total to show on payment step
   var cart = getCart();
   var total = 0;
   for (var i = 0; i < cart.length; i++) {
@@ -276,31 +281,149 @@ function confirmCheckout(event) {
     if (item) total += item.price * days;
   }
 
-  // Save order to localStorage for renter-activity page
-  var orders = [];
-  try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
-  var order = {
-    id: "order-" + Date.now(),
-    items: cart.slice(),
-    days: days,
-    total: total,
-    date: new Date().toLocaleDateString(),
-    status: "Active"
-  };
-  orders.push(order);
-  localStorage.setItem("orders", JSON.stringify(orders));
+  document.getElementById("payment-total").textContent = total;
+  document.getElementById("payment-days").textContent = days;
+  document.getElementById("payment-count").textContent = cart.length;
+  document.getElementById("checkout-msg").textContent = "";
+  document.getElementById("payment-msg").textContent = "";
 
-  // Clear cart and show success
-  clearCart();
-  document.getElementById("cart-content").style.display = "none";
-  document.getElementById("cart-empty").style.display = "none";
-  document.getElementById("checkout-section").style.display = "none";
+  // Hide rental step, show payment step
+  document.getElementById("rental-step").style.display = "none";
+  document.getElementById("payment-step").style.display = "block";
 
-  var successEl = document.getElementById("checkout-success");
-  successEl.style.display = "block";
-  document.getElementById("success-total").textContent = total;
-  document.getElementById("success-days").textContent = days;
-  document.getElementById("success-count").textContent = cart.length;
+  // Clear card fields
+  document.getElementById("card-name").value = "";
+  document.getElementById("card-number").value = "";
+  document.getElementById("card-expiry").value = "";
+  document.getElementById("card-cvv").value = "";
+}
+
+// Go back from payment to rental step
+function backToRentalStep() {
+  document.getElementById("payment-step").style.display = "none";
+  document.getElementById("rental-step").style.display = "block";
+}
+
+// Format card number with spaces (1234 5678 9012 3456)
+function formatCardNumber(input) {
+  var val = input.value.replace(/\D/g, "");
+  if (val.length > 16) val = val.substring(0, 16);
+  var formatted = "";
+  for (var i = 0; i < val.length; i++) {
+    if (i > 0 && i % 4 === 0) formatted += " ";
+    formatted += val[i];
+  }
+  input.value = formatted;
+}
+
+// Format expiry as MM/YY
+function formatExpiry(input) {
+  var val = input.value.replace(/\D/g, "");
+  if (val.length > 4) val = val.substring(0, 4);
+  if (val.length > 2) {
+    input.value = val.substring(0, 2) + "/" + val.substring(2);
+  } else {
+    input.value = val;
+  }
+}
+
+// Limit CVV to 3-4 digits
+function formatCvv(input) {
+  input.value = input.value.replace(/\D/g, "").substring(0, 4);
+}
+
+// Step 2: Validate card details and confirm payment
+function confirmCheckout(event) {
+  event.preventDefault();
+  var msgEl = document.getElementById("payment-msg");
+  var cardName = document.getElementById("card-name").value.trim();
+  var cardNumber = document.getElementById("card-number").value.replace(/\s/g, "");
+  var cardExpiry = document.getElementById("card-expiry").value.trim();
+  var cardCvv = document.getElementById("card-cvv").value.trim();
+
+  // Validate card name
+  if (!cardName || cardName.length < 2) {
+    msgEl.textContent = "Please enter the name on your card.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Validate card number (must be 16 digits)
+  if (!/^\d{16}$/.test(cardNumber)) {
+    msgEl.textContent = "Please enter a valid 16-digit card number.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Validate expiry (MM/YY format)
+  if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+    msgEl.textContent = "Please enter expiry in MM/YY format.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+  var expiryParts = cardExpiry.split("/");
+  var exMonth = parseInt(expiryParts[0], 10);
+  if (exMonth < 1 || exMonth > 12) {
+    msgEl.textContent = "Invalid expiry month.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Validate CVV (3-4 digits)
+  if (!/^\d{3,4}$/.test(cardCvv)) {
+    msgEl.textContent = "Please enter a valid 3 or 4 digit CVV.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Show processing state
+  var payBtn = document.getElementById("btn-pay");
+  payBtn.disabled = true;
+  payBtn.textContent = "Processing...";
+  msgEl.textContent = "";
+
+  // Simulate payment processing delay
+  setTimeout(function() {
+    var days = parseInt(document.getElementById("checkout-days").value, 10);
+    var cart = getCart();
+    var total = 0;
+    for (var i = 0; i < cart.length; i++) {
+      var item = findItem(cart[i]);
+      if (item) total += item.price * days;
+    }
+
+    // Save order to localStorage for renter-activity page
+    var orders = [];
+    try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+    var order = {
+      id: "order-" + Date.now(),
+      items: cart.slice(),
+      days: days,
+      total: total,
+      date: new Date().toLocaleDateString(),
+      status: "Active",
+      cardLast4: cardNumber.slice(-4)
+    };
+    orders.push(order);
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    // Clear cart and show success
+    clearCart();
+    document.getElementById("cart-content").style.display = "none";
+    document.getElementById("cart-empty").style.display = "none";
+    document.getElementById("checkout-section").style.display = "none";
+
+    var successEl = document.getElementById("checkout-success");
+    successEl.style.display = "block";
+    document.getElementById("success-total").textContent = total;
+    document.getElementById("success-days").textContent = days;
+    document.getElementById("success-count").textContent = cart.length;
+    document.getElementById("success-card").textContent = cardNumber.slice(-4);
+
+    // Reset button
+    payBtn.disabled = false;
+    payBtn.textContent = "Pay Now";
+  }, 1500);
 }
 
 // ============================================
