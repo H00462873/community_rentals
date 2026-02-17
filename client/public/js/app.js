@@ -1,6 +1,6 @@
 // ============================================
 // app.js - Home page logic
-// Handles items display, search, and filters
+// Handles items display, search, filters, cart
 // ============================================
 
 // -- Demo items (25 items, 5 per category) --
@@ -44,14 +44,81 @@ var demoItems = [
 // -- Current filter --
 var chosenCategory = "All";
 
-// -- Show items on the home page --
+// ============================================
+// CART (stored in localStorage)
+// ============================================
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(itemId) {
+  if (!isLoggedIn()) {
+    alert("Please sign in first to add items to your cart.");
+    return;
+  }
+  var cart = getCart();
+  if (cart.indexOf(itemId) === -1) {
+    cart.push(itemId);
+    saveCart(cart);
+  }
+  updateCartBadge();
+  renderItems();
+  // If on detail page, update button
+  var detailBtn = document.getElementById("detail-cart-btn");
+  if (detailBtn) {
+    detailBtn.textContent = "In Cart";
+    detailBtn.disabled = true;
+    detailBtn.className = "btn btn-outline btn-full";
+  }
+}
+
+function removeFromCart(itemId) {
+  var cart = getCart();
+  var index = cart.indexOf(itemId);
+  if (index !== -1) {
+    cart.splice(index, 1);
+    saveCart(cart);
+  }
+  updateCartBadge();
+  renderCartPage();
+}
+
+function clearCart() {
+  localStorage.removeItem("cart");
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  var badge = document.getElementById("cart-count");
+  var cartBtn = document.getElementById("btn-cart");
+  if (!badge || !cartBtn) return;
+  var count = getCart().length;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? "inline-block" : "none";
+}
+
+function isInCart(itemId) {
+  return getCart().indexOf(itemId) !== -1;
+}
+
+// ============================================
+// ITEMS DISPLAY
+// ============================================
 function renderItems() {
   var grid = document.getElementById("items-grid");
   if (!grid) return;
 
   var searchText = (document.getElementById("search-box") ? document.getElementById("search-box").value : "").toLowerCase();
+  var isRenter = isLoggedIn() && getRole() === "renter";
 
-  // Filter items
   var filtered = demoItems.filter(function (item) {
     var matchCategory = (chosenCategory === "All") || (item.category === chosenCategory);
     var matchSearch = item.title.toLowerCase().indexOf(searchText) !== -1 ||
@@ -59,31 +126,42 @@ function renderItems() {
     return matchCategory && matchSearch;
   });
 
-  // Empty state
   if (filtered.length === 0) {
     grid.innerHTML = '<p class="empty-text" data-testid="text-empty">No items found. Try a different search or category.</p>';
     return;
   }
 
-  // Build cards
   var html = "";
   for (var i = 0; i < filtered.length; i++) {
     var item = filtered[i];
-    html += '<div class="item-card" data-testid="card-item-' + item.id + '" onclick="openDetail(\'' + item.id + '\')">';
-    html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" onerror="this.src=\'https://placehold.co/400x200?text=No+Image\'" />';
-    html += '  <div class="item-card-body">';
-    html += '    <h3 data-testid="text-item-title-' + item.id + '">' + item.title + '</h3>';
-    html += '    <div class="item-card-row">';
-    html += '      <span class="item-price" data-testid="text-item-price-' + item.id + '">' + item.price + ' AED/day</span>';
-    html += '      <span class="badge" data-testid="badge-item-category-' + item.id + '">' + item.category + '</span>';
+    var inCart = isInCart(item.id);
+    html += '<div class="item-card" data-testid="card-item-' + item.id + '">';
+    html += '  <div onclick="openDetail(\'' + item.id + '\')" style="cursor:pointer;">';
+    html += '    <img src="' + item.imageUrl + '" alt="' + item.title + '" onerror="this.src=\'https://placehold.co/400x200?text=No+Image\'" />';
+    html += '    <div class="item-card-body">';
+    html += '      <h3 data-testid="text-item-title-' + item.id + '">' + item.title + '</h3>';
+    html += '      <div class="item-card-row">';
+    html += '        <span class="item-price" data-testid="text-item-price-' + item.id + '">' + item.price + ' AED/day</span>';
+    html += '        <span class="badge" data-testid="badge-item-category-' + item.id + '">' + item.category + '</span>';
+    html += '      </div>';
     html += '    </div>';
     html += '  </div>';
+    // Add to cart button for renters
+    if (isRenter) {
+      if (inCart) {
+        html += '  <div class="card-cart-row"><button class="btn btn-outline btn-sm" disabled data-testid="button-in-cart-' + item.id + '">In Cart</button></div>';
+      } else {
+        html += '  <div class="card-cart-row"><button class="btn btn-primary btn-sm" data-testid="button-add-cart-' + item.id + '" onclick="event.stopPropagation(); addToCart(\'' + item.id + '\')">+ Add to Cart</button></div>';
+      }
+    }
     html += '</div>';
   }
   grid.innerHTML = html;
 }
 
-// -- Open item detail --
+// ============================================
+// ITEM DETAIL
+// ============================================
 function openDetail(itemId) {
   var item = null;
   for (var i = 0; i < demoItems.length; i++) {
@@ -91,10 +169,10 @@ function openDetail(itemId) {
   }
   if (!item) return;
 
-  // Hide home, show detail
   document.getElementById("page-home").style.display = "none";
   document.getElementById("page-detail").style.display = "block";
   document.getElementById("page-add").style.display = "none";
+  document.getElementById("page-cart").style.display = "none";
 
   document.getElementById("detail-img").src = item.imageUrl;
   document.getElementById("detail-img").alt = item.title;
@@ -104,16 +182,137 @@ function openDetail(itemId) {
   document.getElementById("detail-category").textContent = item.category;
   document.getElementById("detail-contact").textContent = item.ownerContact;
   document.getElementById("detail-status").textContent = item.available ? "Available" : "Rented Out";
+
+  // Show add-to-cart button for renters
+  var detailActions = document.getElementById("detail-actions");
+  if (detailActions) {
+    if (isLoggedIn() && getRole() === "renter") {
+      if (isInCart(item.id)) {
+        detailActions.innerHTML = '<button class="btn btn-outline btn-full" id="detail-cart-btn" data-testid="button-detail-in-cart" disabled>In Cart</button>';
+      } else {
+        detailActions.innerHTML = '<button class="btn btn-primary btn-full" id="detail-cart-btn" data-testid="button-detail-add-cart" onclick="addToCart(\'' + item.id + '\')">+ Add to Cart</button>';
+      }
+    } else {
+      detailActions.innerHTML = "";
+    }
+  }
 }
 
-// -- Go back to home --
+// ============================================
+// CART PAGE
+// ============================================
+function showCart() {
+  document.getElementById("page-home").style.display = "none";
+  document.getElementById("page-detail").style.display = "none";
+  document.getElementById("page-add").style.display = "none";
+  document.getElementById("page-cart").style.display = "block";
+  renderCartPage();
+}
+
+function renderCartPage() {
+  var cartList = document.getElementById("cart-items");
+  var cartTotal = document.getElementById("cart-total");
+  var cartEmpty = document.getElementById("cart-empty");
+  var cartContent = document.getElementById("cart-content");
+  var checkoutSection = document.getElementById("checkout-section");
+  if (!cartList) return;
+
+  var cart = getCart();
+  if (cart.length === 0) {
+    cartEmpty.style.display = "block";
+    cartContent.style.display = "none";
+    return;
+  }
+
+  cartEmpty.style.display = "none";
+  cartContent.style.display = "block";
+
+  var html = "";
+  var total = 0;
+  for (var i = 0; i < cart.length; i++) {
+    var item = findItem(cart[i]);
+    if (!item) continue;
+    total += item.price;
+    html += '<div class="cart-item" data-testid="cart-item-' + item.id + '">';
+    html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" class="cart-thumb" />';
+    html += '  <div class="cart-item-info">';
+    html += '    <strong data-testid="text-cart-title-' + item.id + '">' + item.title + '</strong>';
+    html += '    <p>' + item.price + ' AED/day &middot; ' + item.ownerName + '</p>';
+    html += '  </div>';
+    html += '  <button class="btn btn-outline btn-sm" data-testid="button-remove-cart-' + item.id + '" onclick="removeFromCart(\'' + item.id + '\')">Remove</button>';
+    html += '</div>';
+  }
+  cartList.innerHTML = html;
+  cartTotal.textContent = total;
+
+  // Reset checkout
+  if (checkoutSection) checkoutSection.style.display = "none";
+}
+
+function findItem(id) {
+  for (var i = 0; i < demoItems.length; i++) {
+    if (demoItems[i].id === id) return demoItems[i];
+  }
+  return null;
+}
+
+function startCheckout() {
+  document.getElementById("checkout-section").style.display = "block";
+}
+
+function confirmCheckout(event) {
+  event.preventDefault();
+  var days = parseInt(document.getElementById("checkout-days").value, 10);
+  if (!days || days < 1) {
+    document.getElementById("checkout-msg").textContent = "Please enter at least 1 day.";
+    document.getElementById("checkout-msg").className = "form-msg error";
+    return;
+  }
+
+  var cart = getCart();
+  var total = 0;
+  for (var i = 0; i < cart.length; i++) {
+    var item = findItem(cart[i]);
+    if (item) total += item.price * days;
+  }
+
+  // Save order to localStorage for renter-activity page
+  var orders = [];
+  try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+  var order = {
+    id: "order-" + Date.now(),
+    items: cart.slice(),
+    days: days,
+    total: total,
+    date: new Date().toLocaleDateString(),
+    status: "Active"
+  };
+  orders.push(order);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  // Clear cart and show success
+  clearCart();
+  document.getElementById("cart-content").style.display = "none";
+  document.getElementById("cart-empty").style.display = "none";
+  document.getElementById("checkout-section").style.display = "none";
+
+  var successEl = document.getElementById("checkout-success");
+  successEl.style.display = "block";
+  document.getElementById("success-total").textContent = total;
+  document.getElementById("success-days").textContent = days;
+  document.getElementById("success-count").textContent = cart.length;
+}
+
+// ============================================
+// NAVIGATION HELPERS
+// ============================================
 function goHome() {
   document.getElementById("page-home").style.display = "block";
   document.getElementById("page-detail").style.display = "none";
   document.getElementById("page-add").style.display = "none";
+  document.getElementById("page-cart").style.display = "none";
 }
 
-// -- Show the "add item" section --
 function showAddForm() {
   if (!isLoggedIn()) {
     alert("Please sign in first to list an item.");
@@ -122,9 +321,9 @@ function showAddForm() {
   document.getElementById("page-home").style.display = "none";
   document.getElementById("page-detail").style.display = "none";
   document.getElementById("page-add").style.display = "block";
+  document.getElementById("page-cart").style.display = "none";
 }
 
-// -- Pick a category filter --
 function pickCategory(cat, btn) {
   chosenCategory = cat;
   var buttons = document.querySelectorAll(".filter-btn");
@@ -133,16 +332,16 @@ function pickCategory(cat, btn) {
   renderItems();
 }
 
-// -- Search input handler --
 function filterItems() {
   renderItems();
 }
 
-// -- Submit new item form --
+// ============================================
+// ADD ITEM FORM
+// ============================================
 function submitItem(event) {
   event.preventDefault();
   var msgEl = document.getElementById("form-msg");
-  var submitBtn = document.getElementById("btn-submit");
 
   if (!isLoggedIn()) {
     msgEl.textContent = "Please sign in first.";
@@ -150,7 +349,6 @@ function submitItem(event) {
     return;
   }
 
-  // Get values
   var title = document.getElementById("inp-title").value.trim();
   var description = document.getElementById("inp-desc").value.trim();
   var price = parseInt(document.getElementById("inp-price").value, 10);
@@ -164,7 +362,6 @@ function submitItem(event) {
     return;
   }
 
-  // Add to demo items list (only for this session)
   var newItem = {
     id: "new-" + Date.now(),
     title: title,
@@ -178,11 +375,16 @@ function submitItem(event) {
   };
   demoItems.unshift(newItem);
 
+  // Save custom items to localStorage so owner dashboard can see them
+  var customItems = [];
+  try { customItems = JSON.parse(localStorage.getItem("customItems")) || []; } catch(e) {}
+  customItems.unshift(newItem);
+  localStorage.setItem("customItems", JSON.stringify(customItems));
+
   msgEl.textContent = "Item added successfully!";
   msgEl.className = "form-msg success";
   document.getElementById("add-form").reset();
 
-  // Go back to home after a short moment
   setTimeout(function () {
     goHome();
     renderItems();
@@ -190,8 +392,23 @@ function submitItem(event) {
   }, 1200);
 }
 
-// -- Start the page --
+// ============================================
+// INIT
+// ============================================
 document.addEventListener("DOMContentLoaded", function () {
+  // Load custom items from localStorage
+  try {
+    var customItems = JSON.parse(localStorage.getItem("customItems")) || [];
+    for (var i = 0; i < customItems.length; i++) {
+      var exists = false;
+      for (var j = 0; j < demoItems.length; j++) {
+        if (demoItems[j].id === customItems[i].id) { exists = true; break; }
+      }
+      if (!exists) demoItems.unshift(customItems[i]);
+    }
+  } catch(e) {}
+
   updateNavbar();
+  updateCartBadge();
   renderItems();
 });

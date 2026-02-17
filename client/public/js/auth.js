@@ -87,6 +87,8 @@ function updateNavbar() {
   var navOwnerLink = document.getElementById("nav-owner-link");
   var navAdminLink = document.getElementById("nav-admin-link");
 
+  var btnCart = document.getElementById("btn-cart");
+
   if (isLoggedIn()) {
     // -- Logged in --
     if (btnLogin) btnLogin.style.display = "none";
@@ -104,6 +106,9 @@ function updateNavbar() {
     // Owner and admin can add items
     if (btnAdd) btnAdd.style.display = (role === "owner" || role === "admin") ? "inline-block" : "none";
     if (btnMyItems) btnMyItems.style.display = (role === "owner") ? "inline-block" : "none";
+
+    // Cart button for renters
+    if (btnCart) btnCart.style.display = (role === "renter") ? "inline-block" : "none";
   } else {
     // -- Not logged in --
     if (btnLogin) btnLogin.style.display = "inline-block";
@@ -114,5 +119,6 @@ function updateNavbar() {
     if (navRenterLink) navRenterLink.style.display = "none";
     if (navOwnerLink) navOwnerLink.style.display = "none";
     if (navAdminLink) navAdminLink.style.display = "none";
+    if (btnCart) btnCart.style.display = "none";
   }
 }

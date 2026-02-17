@@ -32,7 +32,7 @@
 
       <div class="dashboard-card" data-testid="card-admin-summary">
         <h3>Welcome, <span id="admin-name" data-testid="text-admin-name"></span>!</h3>
-        <p class="dashboard-desc">Manage users, items, and platform settings.</p>
+        <p class="dashboard-desc">Manage users, resolve disputes, and moderate listings.</p>
       </div>
 
       <div class="dashboard-grid">
@@ -41,12 +41,12 @@
           <p class="stat-label">Total Users</p>
         </div>
         <div class="stat-card" data-testid="card-stat-items">
-          <p class="stat-number">25</p>
+          <p class="stat-number" id="stat-items">25</p>
           <p class="stat-label">Total Items</p>
         </div>
-        <div class="stat-card" data-testid="card-stat-rentals">
-          <p class="stat-number">12</p>
-          <p class="stat-label">Total Rentals</p>
+        <div class="stat-card" data-testid="card-stat-disputes">
+          <p class="stat-number" id="stat-disputes">3</p>
+          <p class="stat-label">Open Disputes</p>
         </div>
         <div class="stat-card" data-testid="card-stat-revenue">
           <p class="stat-number">1,480</p>
@@ -54,6 +54,12 @@
         </div>
       </div>
 
+      <!-- Disputes Section -->
+      <h3 class="section-title">Disputes</h3>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Review and resolve disputes between renters and owners.</p>
+      <div id="disputes-list" class="rental-list" data-testid="list-disputes"></div>
+
+      <!-- All Users -->
       <h3 class="section-title">All Users</h3>
       <div class="admin-table-wrap" data-testid="table-users">
         <table class="admin-table">
@@ -81,34 +87,17 @@
             <tr data-testid="row-user-3">
               <td>admin@demo.com</td>
               <td>Admin User</td>
-              <td><span class="badge" style="background:#fef3c7;color:#92400e;">admin</span></td>
+              <td><span class="badge badge-yellow">admin</span></td>
               <td><span class="badge badge-green">active</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="section-title">Recent Platform Activity</h3>
-      <div class="rental-list" data-testid="list-admin-activity">
-        <div class="rental-item" data-testid="admin-activity-1">
-          <div class="rental-info">
-            <strong>New rental: Camping Tent</strong>
-            <p>Renter User rented from Owner User &middot; Feb 15</p>
-          </div>
-        </div>
-        <div class="rental-item" data-testid="admin-activity-2">
-          <div class="rental-info">
-            <strong>New item listed: Drone with Camera</strong>
-            <p>Posted by Youssef &middot; Feb 14</p>
-          </div>
-        </div>
-        <div class="rental-item" data-testid="admin-activity-3">
-          <div class="rental-info">
-            <strong>New user registered: Renter User</strong>
-            <p>renter@demo.com &middot; Feb 10</p>
-          </div>
-        </div>
-      </div>
+      <!-- All Items (admin can delete) -->
+      <h3 class="section-title">All Listings</h3>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Review all items on the platform. Remove inappropriate listings.</p>
+      <div id="admin-items-list" class="rental-list" data-testid="list-admin-items"></div>
     </main>
 
     <!-- Footer -->
@@ -122,6 +111,142 @@
       requireRole("admin");
       document.getElementById("admin-name").textContent = getName();
       document.getElementById("user-name").textContent = getName();
+
+      // All items on the platform
+      var adminItems = [
+        { id: "t1", title: "Power Drill Set", price: 10, category: "Tools", owner: "Ali", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400" },
+        { id: "t2", title: "Pressure Washer", price: 35, category: "Tools", owner: "Omar", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400" },
+        { id: "t3", title: "Circular Saw", price: 20, category: "Tools", owner: "Khalid", imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400" },
+        { id: "t4", title: "Ladder (6 ft)", price: 8, category: "Tools", owner: "Fahad", imageUrl: "https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400" },
+        { id: "t5", title: "Toolbox Complete Set", price: 12, category: "Tools", owner: "Nasser", imageUrl: "https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400" },
+        { id: "e1", title: "HD Projector", price: 30, category: "Electronics", owner: "Sara", imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400" },
+        { id: "e2", title: "Bluetooth Speaker", price: 15, category: "Electronics", owner: "Layla", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400" },
+        { id: "e3", title: "DSLR Camera", price: 50, category: "Electronics", owner: "Ahmed", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400" },
+        { id: "e4", title: "Drone with Camera", price: 60, category: "Electronics", owner: "Youssef", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400" },
+        { id: "e5", title: "PlayStation 5", price: 40, category: "Electronics", owner: "Hamad", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400" },
+        { id: "c1", title: "Camping Tent", price: 15, category: "Camping", owner: "Maryam", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400" },
+        { id: "c2", title: "Mountain Bike", price: 25, category: "Camping", owner: "Rashid", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400" },
+        { id: "c3", title: "Portable BBQ Grill", price: 18, category: "Camping", owner: "Tariq", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400" },
+      ];
+
+      // Demo disputes
+      var disputes = [
+        { id: "d1", title: "Item returned damaged", renter: "Renter User", owner: "Ali", item: "Power Drill Set", status: "Open", description: "Renter returned the drill with a broken bit. Owner requesting 50 AED compensation." },
+        { id: "d2", title: "Late return - no refund given", renter: "Renter User", owner: "Maryam", item: "Camping Tent", status: "Open", description: "Tent was returned 2 days late. Renter says they notified the owner, owner disagrees." },
+        { id: "d3", title: "Item not as described", renter: "Renter User", owner: "Hamad", item: "PlayStation 5", status: "Open", description: "Renter says only 1 controller was included instead of 2 as listed." },
+      ];
+
+      // Load disputes from localStorage or use defaults
+      function loadDisputes() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("adminDisputes"));
+          if (saved) disputes = saved;
+        } catch(e) {}
+      }
+
+      function saveDisputes() {
+        localStorage.setItem("adminDisputes", JSON.stringify(disputes));
+      }
+
+      // Load admin items from localStorage or use defaults
+      function loadAdminItems() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("adminItemsList"));
+          if (saved) adminItems = saved;
+        } catch(e) {}
+      }
+
+      function saveAdminItems() {
+        localStorage.setItem("adminItemsList", JSON.stringify(adminItems));
+      }
+
+      // Render disputes
+      function renderDisputes() {
+        var listEl = document.getElementById("disputes-list");
+        var openCount = 0;
+
+        if (disputes.length === 0) {
+          listEl.innerHTML = '<p class="empty-text">No disputes to show.</p>';
+          document.getElementById("stat-disputes").textContent = "0";
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < disputes.length; i++) {
+          var d = disputes[i];
+          if (d.status === "Open") openCount++;
+          var statusClass = d.status === "Open" ? "badge-yellow" : (d.status === "Resolved" ? "badge-green" : "badge-red");
+          html += '<div class="dispute-card" data-testid="dispute-' + d.id + '">';
+          html += '  <div class="dispute-header">';
+          html += '    <div class="dispute-info">';
+          html += '      <strong>' + d.title + '</strong>';
+          html += '      <p>Item: ' + d.item + ' &middot; Renter: ' + d.renter + ' vs Owner: ' + d.owner + '</p>';
+          html += '      <p style="margin-top:0.25rem;">' + d.description + '</p>';
+          html += '      <span class="badge ' + statusClass + '" style="margin-top:0.35rem;">' + d.status + '</span>';
+          html += '    </div>';
+          if (d.status === "Open") {
+            html += '    <div class="dispute-actions">';
+            html += '      <button class="btn btn-primary btn-sm" data-testid="button-resolve-' + d.id + '" onclick="resolveDispute(\'' + d.id + '\', \'Resolved\')">Resolve</button>';
+            html += '      <button class="btn btn-danger btn-sm" data-testid="button-dismiss-' + d.id + '" onclick="resolveDispute(\'' + d.id + '\', \'Dismissed\')">Dismiss</button>';
+            html += '    </div>';
+          }
+          html += '  </div>';
+          html += '</div>';
+        }
+        listEl.innerHTML = html;
+        document.getElementById("stat-disputes").textContent = openCount;
+      }
+
+      function resolveDispute(disputeId, newStatus) {
+        for (var i = 0; i < disputes.length; i++) {
+          if (disputes[i].id === disputeId) {
+            disputes[i].status = newStatus;
+            break;
+          }
+        }
+        saveDisputes();
+        renderDisputes();
+      }
+
+      // Render admin items
+      function renderAdminItems() {
+        var listEl = document.getElementById("admin-items-list");
+        document.getElementById("stat-items").textContent = adminItems.length;
+
+        if (adminItems.length === 0) {
+          listEl.innerHTML = '<p class="empty-text">No items on the platform.</p>';
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < adminItems.length; i++) {
+          var item = adminItems[i];
+          html += '<div class="admin-item-row" data-testid="admin-item-' + item.id + '">';
+          html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" class="cart-thumb" onerror="this.src=\'https://placehold.co/45x45?text=?\'" />';
+          html += '  <div class="admin-item-info">';
+          html += '    <strong>' + item.title + '</strong>';
+          html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; by ' + item.owner + '</p>';
+          html += '  </div>';
+          html += '  <button class="btn btn-danger btn-sm" data-testid="button-admin-delete-' + item.id + '" onclick="adminDeleteItem(\'' + item.id + '\')">Delete</button>';
+          html += '</div>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function adminDeleteItem(itemId) {
+        if (!confirm("Are you sure you want to remove this listing from the platform?")) return;
+        adminItems = adminItems.filter(function(item) {
+          return item.id !== itemId;
+        });
+        saveAdminItems();
+        renderAdminItems();
+      }
+
+      // Init
+      loadDisputes();
+      loadAdminItems();
+      renderDisputes();
+      renderAdminItems();
     </script>
   </body>
 </html>

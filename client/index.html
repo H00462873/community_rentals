@@ -26,6 +26,11 @@
           <button class="btn btn-outline" id="btn-my-items" data-testid="button-my-items" onclick="showMyItems()" style="display:none;">My Items</button>
           <button class="btn btn-primary" id="btn-add" data-testid="button-add-item" onclick="showAddForm()" style="display:none;">+ List Item</button>
 
+          <!-- Cart button (shown for renters) -->
+          <button class="btn btn-outline cart-btn" id="btn-cart" data-testid="button-cart" onclick="showCart()" style="display:none;">
+            Cart <span class="cart-badge" id="cart-count" data-testid="badge-cart-count" style="display:none;">0</span>
+          </button>
+
           <!-- Sign in / user info -->
           <a href="/login.html" class="btn btn-primary" id="btn-login" data-testid="button-login">Sign In</a>
           <div class="user-info" id="user-info" data-testid="user-info" style="display:none;">
@@ -81,7 +86,47 @@
           <p class="detail-price"><span id="detail-price" data-testid="text-detail-price"></span> AED / day</p>
           <p class="detail-contact">Contact: <strong id="detail-contact" data-testid="text-detail-contact"></strong></p>
           <span id="detail-status" data-testid="badge-detail-status" class="badge badge-green"></span>
+          <div id="detail-actions" class="detail-actions" data-testid="detail-actions"></div>
         </div>
+      </div>
+    </main>
+
+    <!-- ========== CART PAGE ========== -->
+    <main id="page-cart" class="page" style="display:none;" data-testid="page-cart">
+      <button class="btn btn-outline back-btn" data-testid="button-back-cart" onclick="goHome()">&larr; Back to Browse</button>
+      <h2>Your Cart</h2>
+
+      <div id="cart-empty" class="empty-cart" style="display:none;" data-testid="text-cart-empty">
+        <p>Your cart is empty. Browse items and add some!</p>
+        <button class="btn btn-primary" data-testid="button-browse" onclick="goHome()">Browse Items</button>
+      </div>
+
+      <div id="cart-content" style="display:none;" data-testid="cart-content">
+        <div id="cart-items" class="cart-list" data-testid="list-cart-items"></div>
+        <div class="cart-summary" data-testid="cart-summary">
+          <p class="cart-total-text">Total: <strong><span id="cart-total" data-testid="text-cart-total">0</span> AED/day</strong></p>
+          <button class="btn btn-primary" data-testid="button-checkout" onclick="startCheckout()">Proceed to Checkout</button>
+        </div>
+
+        <!-- Checkout form -->
+        <div id="checkout-section" class="checkout-card" style="display:none;" data-testid="section-checkout">
+          <h3>Checkout</h3>
+          <form onsubmit="confirmCheckout(event)">
+            <label for="checkout-days">How many days do you want to rent?</label>
+            <input type="number" id="checkout-days" data-testid="input-checkout-days" min="1" placeholder="e.g. 3" required />
+            <button type="submit" class="btn btn-primary btn-full" data-testid="button-confirm-checkout" style="margin-top:0.75rem;">Confirm Rental</button>
+            <p id="checkout-msg" data-testid="text-checkout-msg" class="form-msg"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success message -->
+      <div id="checkout-success" class="success-card" style="display:none;" data-testid="card-checkout-success">
+        <h3>Rental Confirmed!</h3>
+        <p><span id="success-count" data-testid="text-success-count"></span> item(s) rented for <span id="success-days" data-testid="text-success-days"></span> day(s)</p>
+        <p class="detail-price">Total: <span id="success-total" data-testid="text-success-total"></span> AED</p>
+        <p class="checkout-note">The owner(s) will be notified. You can view this in My Rentals.</p>
+        <button class="btn btn-primary" data-testid="button-back-home" onclick="goHome(); renderItems();">Back to Home</button>
       </div>
     </main>
 
