@@ -37,7 +37,7 @@
 
       <div class="dashboard-grid">
         <div class="stat-card" data-testid="card-stat-users">
-          <p class="stat-number">3</p>
+          <p class="stat-number">11</p>
           <p class="stat-label">Total Users</p>
         </div>
         <div class="stat-card" data-testid="card-stat-items">
@@ -79,12 +79,60 @@
               <td><span class="badge badge-green">active</span></td>
             </tr>
             <tr data-testid="row-user-2">
+              <td>khalid.r@email.com</td>
+              <td>Khalid R.</td>
+              <td><span class="badge">renter</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-3">
+              <td>sara.m@email.com</td>
+              <td>Sara M.</td>
+              <td><span class="badge">renter</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-4">
+              <td>ahmed.k@email.com</td>
+              <td>Ahmed K.</td>
+              <td><span class="badge">renter</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-5">
               <td>owner@demo.com</td>
               <td>Owner User</td>
               <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
               <td><span class="badge badge-green">active</span></td>
             </tr>
-            <tr data-testid="row-user-3">
+            <tr data-testid="row-user-6">
+              <td>ali@example.com</td>
+              <td>Ali</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-7">
+              <td>maryam@example.com</td>
+              <td>Maryam</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-8">
+              <td>hamad@example.com</td>
+              <td>Hamad</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-9">
+              <td>youssef@example.com</td>
+              <td>Youssef</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-10">
+              <td>tariq@example.com</td>
+              <td>Tariq</td>
+              <td><span class="badge" style="background:#dcfce7;color:#15803d;">owner</span></td>
+              <td><span class="badge badge-green">active</span></td>
+            </tr>
+            <tr data-testid="row-user-11">
               <td>admin@demo.com</td>
               <td>Admin User</td>
               <td><span class="badge badge-yellow">admin</span></td>
@@ -112,7 +160,7 @@
       document.getElementById("admin-name").textContent = getName();
       document.getElementById("user-name").textContent = getName();
 
-      // All items on the platform
+      // All items on the platform (from multiple owners)
       var adminItems = [
         { id: "t1", title: "Power Drill Set", price: 10, category: "Tools", owner: "Ali", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400" },
         { id: "t2", title: "Pressure Washer", price: 35, category: "Tools", owner: "Omar", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400" },
@@ -124,16 +172,30 @@
         { id: "e3", title: "DSLR Camera", price: 50, category: "Electronics", owner: "Ahmed", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400" },
         { id: "e4", title: "Drone with Camera", price: 60, category: "Electronics", owner: "Youssef", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400" },
         { id: "e5", title: "PlayStation 5", price: 40, category: "Electronics", owner: "Hamad", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400" },
-        { id: "c1", title: "Camping Tent", price: 15, category: "Camping", owner: "Maryam", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400" },
+        { id: "c1", title: "Camping Tent (4 Person)", price: 15, category: "Camping", owner: "Maryam", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400" },
         { id: "c2", title: "Mountain Bike", price: 25, category: "Camping", owner: "Rashid", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400" },
         { id: "c3", title: "Portable BBQ Grill", price: 18, category: "Camping", owner: "Tariq", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400" },
+        { id: "c4", title: "Sleeping Bag (2 pack)", price: 10, category: "Camping", owner: "Fatima", imageUrl: "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=400" },
+        { id: "c5", title: "Cooler Box (50L)", price: 12, category: "Camping", owner: "Salma", imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400" },
+        { id: "p1", title: "Party Lights (LED String)", price: 8, category: "Party", owner: "Dana", imageUrl: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400" },
+        { id: "p2", title: "Karaoke Machine", price: 25, category: "Party", owner: "Huda", imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400" },
+        { id: "p3", title: "Inflatable Bounce House", price: 70, category: "Party", owner: "Noura", imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400" },
+        { id: "p4", title: "Folding Tables (Set of 3)", price: 15, category: "Party", owner: "Saeed", imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400" },
+        { id: "p5", title: "Photo Booth Kit", price: 20, category: "Party", owner: "Reem", imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400" },
+        { id: "m1", title: "Sewing Machine", price: 10, category: "Misc", owner: "Aisha", imageUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400" },
+        { id: "m2", title: "Baby Stroller", price: 8, category: "Misc", owner: "Mariam", imageUrl: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400" },
+        { id: "m3", title: "Carpet Cleaner Machine", price: 22, category: "Misc", owner: "Hassan", imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400" },
+        { id: "m4", title: "Stand-Up Paddleboard", price: 30, category: "Misc", owner: "Zayed", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400" },
+        { id: "m5", title: "Telescope", price: 15, category: "Misc", owner: "Amna", imageUrl: "https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=400" },
       ];
 
-      // Demo disputes
+      // Demo disputes (from different renters and owners across the platform)
       var disputes = [
-        { id: "d1", title: "Item returned damaged", renter: "Renter User", owner: "Ali", item: "Power Drill Set", status: "Open", description: "Renter returned the drill with a broken bit. Owner requesting 50 AED compensation." },
-        { id: "d2", title: "Late return - no refund given", renter: "Renter User", owner: "Maryam", item: "Camping Tent", status: "Open", description: "Tent was returned 2 days late. Renter says they notified the owner, owner disagrees." },
-        { id: "d3", title: "Item not as described", renter: "Renter User", owner: "Hamad", item: "PlayStation 5", status: "Open", description: "Renter says only 1 controller was included instead of 2 as listed." },
+        { id: "d1", title: "Item returned damaged", renter: "Khalid R.", owner: "Ali", item: "Power Drill Set", status: "Open", description: "Renter returned the drill with a broken bit. Owner Ali requesting 50 AED compensation." },
+        { id: "d2", title: "Late return - no refund given", renter: "Sara M.", owner: "Maryam", item: "Camping Tent (4 Person)", status: "Open", description: "Tent was returned 2 days late. Renter Sara says she notified owner Maryam, but Maryam disagrees." },
+        { id: "d3", title: "Item not as described", renter: "Ahmed K.", owner: "Hamad", item: "PlayStation 5", status: "Open", description: "Renter Ahmed says only 1 controller was included instead of 2 as listed by owner Hamad." },
+        { id: "d4", title: "Deposit not returned", renter: "Fatima H.", owner: "Youssef", item: "Drone with Camera", status: "Open", description: "Renter Fatima returned the drone in perfect condition but owner Youssef has not refunded the 100 AED deposit after 5 days." },
+        { id: "d5", title: "Item was dirty on pickup", renter: "Omar S.", owner: "Tariq", item: "Portable BBQ Grill", status: "Resolved", description: "Renter Omar received the grill with leftover grease. Owner Tariq apologized and gave a 10 AED discount." },
       ];
 
       // Load disputes from localStorage or use defaults
