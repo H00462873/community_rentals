@@ -1,34 +1,41 @@
 # Community Rentals
 
 ## Overview
-A simple community rental marketplace built with plain HTML, CSS, and vanilla JavaScript. Uses Firebase Authentication (Google sign-in) and Cloud Firestore for data storage. All prices are in AED.
+A simple community rental marketplace built with plain HTML, CSS, and vanilla JavaScript. Uses localStorage for demo authentication with role-based access (renter, owner, admin). All prices are in AED.
 
 ## Architecture
-- **Frontend**: Pure HTML (`client/index.html`), CSS (`client/public/style.css`), vanilla JS (`client/src/main.js`)
+- **Frontend**: Pure HTML, CSS, vanilla JS (no frameworks, no React)
 - **Backend**: Minimal Express server only serves static files via Vite dev server. No API routes.
-- **Database**: Firebase Cloud Firestore (client-side)
-- **Auth**: Firebase Authentication with Google sign-in
+- **Auth**: localStorage-based demo login (no Firebase)
+- **Database**: None (demo data in JS)
 
 ## Key Files
-- `client/index.html` - The entire HTML page (navbar, home, detail, add item, my items pages)
+- `client/index.html` - Home page (navbar, browse items, item detail, add item form)
 - `client/public/style.css` - All styling (responsive, clean design)
-- `client/src/main.js` - All JavaScript logic (Firebase init, auth, Firestore CRUD, page navigation)
-- `server/routes.ts` - Empty (no backend API needed)
+- `client/public/js/auth.js` - Shared auth functions (login, logout, role checks, navbar updates)
+- `client/public/js/app.js` - Home page logic (items display, search, category filters)
+- `client/public/login.html` - Login page with demo accounts
+- `client/public/renter-activity.html` - Renter dashboard (role-protected)
+- `client/public/owner-dashboard.html` - Owner dashboard (role-protected)
+- `client/public/admin.html` - Admin panel (role-protected)
+- `client/src/main.js` - Intentionally empty (legacy file, app uses public/js/ instead)
 
-## Firebase Setup
-Requires three secrets:
-- `VITE_FIREBASE_API_KEY` - Firebase API key
-- `VITE_FIREBASE_PROJECT_ID` - Firebase project ID
-- `VITE_FIREBASE_APP_ID` - Firebase app ID
+## Demo Accounts
+1. renter@demo.com / 123456 (role: renter)
+2. owner@demo.com / 123456 (role: owner)
+3. admin@demo.com / 123456 (role: admin)
 
 ## Features
-- Browse rental items with search and category filters
-- View item details
-- Sign in with Google to list items
-- Add new rental items with form
-- View and delete your own listings
+- Browse 25 rental items with search and category filters
+- View item details with contact info
+- Sign in with demo accounts (localStorage)
+- Role-based page access (renter, owner, admin)
+- Add new rental items (owner/admin only)
 - Categories: Tools, Electronics, Camping, Party, Misc
 
-## Firestore Collection
-Collection: `items`
-Fields: title, description, price, category, imageUrl, ownerContact, available, ownerId, ownerName, createdAt
+## User Preferences
+- NO frameworks (no React, no Vue, etc.)
+- NO backend database (no PostgreSQL, no Firebase)
+- Plain HTML, CSS, vanilla JavaScript only
+- Beginner-friendly code with short comments
+- All prices in AED currency
