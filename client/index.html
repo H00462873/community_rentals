@@ -84,6 +84,7 @@
           <h2 id="detail-title" data-testid="text-detail-title"></h2>
           <p id="detail-desc" data-testid="text-detail-description" class="detail-desc"></p>
           <p class="detail-price"><span id="detail-price" data-testid="text-detail-price"></span> AED / day</p>
+          <p class="deposit-detail-line" data-testid="text-detail-deposit-line">Security deposit: <strong><span id="detail-deposit" data-testid="text-detail-deposit"></span></strong> (refundable)</p>
           <p class="detail-contact">Contact: <strong id="detail-contact" data-testid="text-detail-contact"></strong></p>
           <span id="detail-status" data-testid="badge-detail-status" class="badge badge-green"></span>
           <div id="detail-actions" class="detail-actions" data-testid="detail-actions"></div>
@@ -138,7 +139,11 @@
             <h3>Step 2: Payment</h3>
             <div class="payment-summary" data-testid="payment-summary">
               <p><span id="payment-count" data-testid="text-payment-count"></span> item(s) for <span id="payment-days" data-testid="text-payment-days"></span> day(s)</p>
-              <p class="payment-amount">Total: <strong><span id="payment-total" data-testid="text-payment-total"></span> AED</strong></p>
+              <p class="payment-line">Rental Total: <strong><span id="payment-total" data-testid="text-payment-total"></span> AED</strong></p>
+              <p class="payment-line">Security Deposit: <strong><span id="payment-deposit" data-testid="text-payment-deposit"></span> AED</strong></p>
+              <hr class="payment-divider" />
+              <p class="payment-amount">Total to Pay: <strong><span id="payment-grand-total" data-testid="text-payment-grand-total"></span> AED</strong></p>
+              <p class="deposit-refund-note" data-testid="text-deposit-refund-note">Security deposit is refundable after the item is returned and checked.</p>
             </div>
 
             <form onsubmit="confirmCheckout(event)">
@@ -173,7 +178,13 @@
       <div id="checkout-success" class="success-card" style="display:none;" data-testid="card-checkout-success">
         <h3>Payment Successful!</h3>
         <p><span id="success-count" data-testid="text-success-count"></span> item(s) rented for <span id="success-days" data-testid="text-success-days"></span> day(s)</p>
-        <p class="detail-price">Total Paid: <span id="success-total" data-testid="text-success-total"></span> AED</p>
+        <div class="success-breakdown" data-testid="success-breakdown">
+          <p class="payment-line">Rental Total: <strong><span id="success-total" data-testid="text-success-total"></span> AED</strong></p>
+          <p class="payment-line">Security Deposit: <strong><span id="success-deposit" data-testid="text-success-deposit"></span> AED</strong></p>
+          <hr class="payment-divider" />
+          <p class="detail-price">Total Paid: <span id="success-grand-total" data-testid="text-success-grand-total"></span> AED</p>
+        </div>
+        <p class="deposit-refund-note" data-testid="text-success-deposit-note">Security deposit is refundable after the item is returned and checked.</p>
         <p class="checkout-note">Card ending in <strong>****<span id="success-card" data-testid="text-success-card"></span></strong></p>
         <p class="checkout-note">The owner(s) will be notified. You can view this in My Rentals.</p>
         <button class="btn btn-primary" data-testid="button-back-home" onclick="goHome(); renderItems();">Back to Home</button>
@@ -204,7 +215,10 @@
           <option value="Misc">Misc</option>
         </select>
 
-        <label for="inp-image">Image URL</label>
+        <label for="inp-value">Item Value (AED) <span class="field-hint">Only visible to you and admin</span></label>
+        <input type="number" id="inp-value" data-testid="input-item-value" min="1" placeholder="e.g. 500" required />
+
+        <label for="inp-image">Image URL <span class="field-hint field-required">Required</span></label>
         <input type="url" id="inp-image" data-testid="input-image-url" placeholder="https://example.com/photo.jpg" required />
 
         <label for="inp-contact">Your Contact (email or phone)</label>

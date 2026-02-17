@@ -169,32 +169,39 @@
       document.getElementById("user-name").textContent = getName();
 
       // All items on the platform (from multiple owners)
+      // Calculate security deposit based on item value
+      function getSecurityDeposit(itemValue) {
+        if (!itemValue || itemValue <= 300) return 100;
+        if (itemValue <= 1000) return 250;
+        return 500;
+      }
+
       var adminItems = [
-        { id: "t1", title: "Power Drill Set", price: 10, category: "Tools", owner: "Ali", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400" },
-        { id: "t2", title: "Pressure Washer", price: 35, category: "Tools", owner: "Omar", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400" },
-        { id: "t3", title: "Circular Saw", price: 20, category: "Tools", owner: "Khalid", imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400" },
-        { id: "t4", title: "Ladder (6 ft)", price: 8, category: "Tools", owner: "Fahad", imageUrl: "https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400" },
-        { id: "t5", title: "Toolbox Complete Set", price: 12, category: "Tools", owner: "Nasser", imageUrl: "https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400" },
-        { id: "e1", title: "HD Projector", price: 30, category: "Electronics", owner: "Sara", imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400" },
-        { id: "e2", title: "Bluetooth Speaker", price: 15, category: "Electronics", owner: "Layla", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400" },
-        { id: "e3", title: "DSLR Camera", price: 50, category: "Electronics", owner: "Ahmed", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400" },
-        { id: "e4", title: "Drone with Camera", price: 60, category: "Electronics", owner: "Youssef", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400" },
-        { id: "e5", title: "PlayStation 5", price: 40, category: "Electronics", owner: "Hamad", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400" },
-        { id: "c1", title: "Camping Tent (4 Person)", price: 15, category: "Camping", owner: "Maryam", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400" },
-        { id: "c2", title: "Mountain Bike", price: 25, category: "Camping", owner: "Rashid", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400" },
-        { id: "c3", title: "Portable BBQ Grill", price: 18, category: "Camping", owner: "Tariq", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400" },
-        { id: "c4", title: "Sleeping Bag (2 pack)", price: 10, category: "Camping", owner: "Fatima", imageUrl: "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=400" },
-        { id: "c5", title: "Cooler Box (50L)", price: 12, category: "Camping", owner: "Salma", imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400" },
-        { id: "p1", title: "Party Lights (LED String)", price: 8, category: "Party", owner: "Dana", imageUrl: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400" },
-        { id: "p2", title: "Karaoke Machine", price: 25, category: "Party", owner: "Huda", imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400" },
-        { id: "p3", title: "Inflatable Bounce House", price: 70, category: "Party", owner: "Noura", imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400" },
-        { id: "p4", title: "Folding Tables (Set of 3)", price: 15, category: "Party", owner: "Saeed", imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400" },
-        { id: "p5", title: "Photo Booth Kit", price: 20, category: "Party", owner: "Reem", imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400" },
-        { id: "m1", title: "Sewing Machine", price: 10, category: "Misc", owner: "Aisha", imageUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400" },
-        { id: "m2", title: "Baby Stroller", price: 8, category: "Misc", owner: "Mariam", imageUrl: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400" },
-        { id: "m3", title: "Carpet Cleaner Machine", price: 22, category: "Misc", owner: "Hassan", imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400" },
-        { id: "m4", title: "Stand-Up Paddleboard", price: 30, category: "Misc", owner: "Zayed", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400" },
-        { id: "m5", title: "Telescope", price: 15, category: "Misc", owner: "Amna", imageUrl: "https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=400" },
+        { id: "t1", title: "Power Drill Set", price: 10, category: "Tools", owner: "Ali", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", itemValue: 200 },
+        { id: "t2", title: "Pressure Washer", price: 35, category: "Tools", owner: "Omar", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400", itemValue: 800 },
+        { id: "t3", title: "Circular Saw", price: 20, category: "Tools", owner: "Khalid", imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", itemValue: 350 },
+        { id: "t4", title: "Ladder (6 ft)", price: 8, category: "Tools", owner: "Fahad", imageUrl: "https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400", itemValue: 150 },
+        { id: "t5", title: "Toolbox Complete Set", price: 12, category: "Tools", owner: "Nasser", imageUrl: "https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400", itemValue: 280 },
+        { id: "e1", title: "HD Projector", price: 30, category: "Electronics", owner: "Sara", imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", itemValue: 1200 },
+        { id: "e2", title: "Bluetooth Speaker", price: 15, category: "Electronics", owner: "Layla", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", itemValue: 400 },
+        { id: "e3", title: "DSLR Camera", price: 50, category: "Electronics", owner: "Ahmed", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400", itemValue: 3500 },
+        { id: "e4", title: "Drone with Camera", price: 60, category: "Electronics", owner: "Youssef", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400", itemValue: 2500 },
+        { id: "e5", title: "PlayStation 5", price: 40, category: "Electronics", owner: "Hamad", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400", itemValue: 2000 },
+        { id: "c1", title: "Camping Tent (4 Person)", price: 15, category: "Camping", owner: "Maryam", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", itemValue: 500 },
+        { id: "c2", title: "Mountain Bike", price: 25, category: "Camping", owner: "Rashid", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", itemValue: 1500 },
+        { id: "c3", title: "Portable BBQ Grill", price: 18, category: "Camping", owner: "Tariq", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400", itemValue: 250 },
+        { id: "c4", title: "Sleeping Bag (2 pack)", price: 10, category: "Camping", owner: "Fatima", imageUrl: "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=400", itemValue: 180 },
+        { id: "c5", title: "Cooler Box (50L)", price: 12, category: "Camping", owner: "Salma", imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400", itemValue: 200 },
+        { id: "p1", title: "Party Lights (LED String)", price: 8, category: "Party", owner: "Dana", imageUrl: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400", itemValue: 80 },
+        { id: "p2", title: "Karaoke Machine", price: 25, category: "Party", owner: "Huda", imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", itemValue: 600 },
+        { id: "p3", title: "Inflatable Bounce House", price: 70, category: "Party", owner: "Noura", imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400", itemValue: 1500 },
+        { id: "p4", title: "Folding Tables (Set of 3)", price: 15, category: "Party", owner: "Saeed", imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400", itemValue: 300 },
+        { id: "p5", title: "Photo Booth Kit", price: 20, category: "Party", owner: "Reem", imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", itemValue: 450 },
+        { id: "m1", title: "Sewing Machine", price: 10, category: "Misc", owner: "Aisha", imageUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400", itemValue: 250 },
+        { id: "m2", title: "Baby Stroller", price: 8, category: "Misc", owner: "Mariam", imageUrl: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400", itemValue: 400 },
+        { id: "m3", title: "Carpet Cleaner Machine", price: 22, category: "Misc", owner: "Hassan", imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", itemValue: 700 },
+        { id: "m4", title: "Stand-Up Paddleboard", price: 30, category: "Misc", owner: "Zayed", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", itemValue: 1200 },
+        { id: "m5", title: "Telescope", price: 15, category: "Misc", owner: "Amna", imageUrl: "https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=400", itemValue: 500 },
       ];
 
       // Demo disputes (from different renters and owners across the platform)
@@ -385,6 +392,7 @@
             html += '  <div class="admin-item-info">';
             html += '    <strong>' + item.title + '</strong>';
             html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; by ' + item.owner + '</p>';
+            html += '    <p class="admin-item-value" data-testid="text-admin-value-' + item.id + '">Value: ' + (item.itemValue || 0) + ' AED &middot; Deposit: ' + getSecurityDeposit(item.itemValue) + ' AED</p>';
             html += '  </div>';
             html += '  <button class="btn btn-danger btn-sm" data-testid="button-admin-delete-' + item.id + '" onclick="adminDeleteItem(\'' + item.id + '\')">Delete</button>';
             html += '</div>';

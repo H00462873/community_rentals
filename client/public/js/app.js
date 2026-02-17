@@ -6,40 +6,47 @@
 // -- Demo items (25 items, 5 per category) --
 var demoItems = [
   // --- Tools ---
-  { id: "t1", title: "Power Drill Set", description: "Cordless drill with 20 different bits. Perfect for DIY home projects.", price: 10, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", ownerContact: "ali@example.com", ownerName: "Ali", available: true },
-  { id: "t2", title: "Pressure Washer", description: "High-pressure washer for cleaning cars, driveways, and outdoor areas.", price: 35, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400", ownerContact: "omar@example.com", ownerName: "Omar", available: true },
-  { id: "t3", title: "Circular Saw", description: "Electric circular saw for cutting wood. Comes with safety goggles.", price: 20, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", ownerContact: "khalid@example.com", ownerName: "Khalid", available: true },
-  { id: "t4", title: "Ladder (6 ft)", description: "Sturdy aluminum ladder. Great for painting walls or fixing lights.", price: 8, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400", ownerContact: "fahad@example.com", ownerName: "Fahad", available: true },
-  { id: "t5", title: "Toolbox Complete Set", description: "Full toolbox with hammer, screwdrivers, pliers, wrench set and more.", price: 12, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400", ownerContact: "nasser@example.com", ownerName: "Nasser", available: true },
+  { id: "t1", title: "Power Drill Set", description: "Cordless drill with 20 different bits. Perfect for DIY home projects.", price: 10, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", ownerContact: "ali@example.com", ownerName: "Ali", available: true, itemValue: 200 },
+  { id: "t2", title: "Pressure Washer", description: "High-pressure washer for cleaning cars, driveways, and outdoor areas.", price: 35, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1621274147744-cfb5694bb233?w=400", ownerContact: "omar@example.com", ownerName: "Omar", available: true, itemValue: 800 },
+  { id: "t3", title: "Circular Saw", description: "Electric circular saw for cutting wood. Comes with safety goggles.", price: 20, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", ownerContact: "khalid@example.com", ownerName: "Khalid", available: true, itemValue: 350 },
+  { id: "t4", title: "Ladder (6 ft)", description: "Sturdy aluminum ladder. Great for painting walls or fixing lights.", price: 8, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400", ownerContact: "fahad@example.com", ownerName: "Fahad", available: true, itemValue: 150 },
+  { id: "t5", title: "Toolbox Complete Set", description: "Full toolbox with hammer, screwdrivers, pliers, wrench set and more.", price: 12, category: "Tools", imageUrl: "https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400", ownerContact: "nasser@example.com", ownerName: "Nasser", available: true, itemValue: 280 },
 
   // --- Electronics ---
-  { id: "e1", title: "HD Projector", description: "1080p projector for movie nights or presentations. Comes with HDMI cable.", price: 30, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", ownerContact: "sara@example.com", ownerName: "Sara", available: true },
-  { id: "e2", title: "Bluetooth Speaker", description: "Portable waterproof speaker with deep bass. Battery lasts 12 hours.", price: 15, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", ownerContact: "layla@example.com", ownerName: "Layla", available: true },
-  { id: "e3", title: "DSLR Camera", description: "DSLR camera with 18-55mm lens. Perfect for events and photography.", price: 50, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400", ownerContact: "ahmed@example.com", ownerName: "Ahmed", available: true },
-  { id: "e4", title: "Drone with Camera", description: "Quadcopter drone with 4K camera. Easy to fly with remote controller.", price: 60, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400", ownerContact: "youssef@example.com", ownerName: "Youssef", available: true },
-  { id: "e5", title: "PlayStation 5", description: "PS5 console with two controllers. Great for weekend gaming sessions.", price: 40, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400", ownerContact: "hamad@example.com", ownerName: "Hamad", available: true },
+  { id: "e1", title: "HD Projector", description: "1080p projector for movie nights or presentations. Comes with HDMI cable.", price: 30, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", ownerContact: "sara@example.com", ownerName: "Sara", available: true, itemValue: 1200 },
+  { id: "e2", title: "Bluetooth Speaker", description: "Portable waterproof speaker with deep bass. Battery lasts 12 hours.", price: 15, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", ownerContact: "layla@example.com", ownerName: "Layla", available: true, itemValue: 400 },
+  { id: "e3", title: "DSLR Camera", description: "DSLR camera with 18-55mm lens. Perfect for events and photography.", price: 50, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400", ownerContact: "ahmed@example.com", ownerName: "Ahmed", available: true, itemValue: 3500 },
+  { id: "e4", title: "Drone with Camera", description: "Quadcopter drone with 4K camera. Easy to fly with remote controller.", price: 60, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400", ownerContact: "youssef@example.com", ownerName: "Youssef", available: true, itemValue: 2500 },
+  { id: "e5", title: "PlayStation 5", description: "PS5 console with two controllers. Great for weekend gaming sessions.", price: 40, category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400", ownerContact: "hamad@example.com", ownerName: "Hamad", available: true, itemValue: 2000 },
 
   // --- Camping ---
-  { id: "c1", title: "Camping Tent (4 Person)", description: "Spacious waterproof tent for weekend getaways. Easy 5-minute setup.", price: 15, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", ownerContact: "maryam@example.com", ownerName: "Maryam", available: true },
-  { id: "c2", title: "Mountain Bike", description: "Sturdy 21-speed mountain bike, perfect for desert and trail rides.", price: 25, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", ownerContact: "rashid@example.com", ownerName: "Rashid", available: true },
-  { id: "c3", title: "Portable BBQ Grill", description: "Charcoal grill that folds flat for transport. Feeds up to 8 people.", price: 18, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400", ownerContact: "tariq@example.com", ownerName: "Tariq", available: true },
-  { id: "c4", title: "Sleeping Bag (2 pack)", description: "Two warm sleeping bags rated for cool desert nights. Compact roll-up.", price: 10, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=400", ownerContact: "fatima@example.com", ownerName: "Fatima", available: true },
-  { id: "c5", title: "Cooler Box (50L)", description: "Large insulated cooler keeps ice for 3 days. Wheels for easy moving.", price: 12, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400", ownerContact: "salma@example.com", ownerName: "Salma", available: true },
+  { id: "c1", title: "Camping Tent (4 Person)", description: "Spacious waterproof tent for weekend getaways. Easy 5-minute setup.", price: 15, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", ownerContact: "maryam@example.com", ownerName: "Maryam", available: true, itemValue: 500 },
+  { id: "c2", title: "Mountain Bike", description: "Sturdy 21-speed mountain bike, perfect for desert and trail rides.", price: 25, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", ownerContact: "rashid@example.com", ownerName: "Rashid", available: true, itemValue: 1500 },
+  { id: "c3", title: "Portable BBQ Grill", description: "Charcoal grill that folds flat for transport. Feeds up to 8 people.", price: 18, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400", ownerContact: "tariq@example.com", ownerName: "Tariq", available: true, itemValue: 250 },
+  { id: "c4", title: "Sleeping Bag (2 pack)", description: "Two warm sleeping bags rated for cool desert nights. Compact roll-up.", price: 10, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=400", ownerContact: "fatima@example.com", ownerName: "Fatima", available: true, itemValue: 180 },
+  { id: "c5", title: "Cooler Box (50L)", description: "Large insulated cooler keeps ice for 3 days. Wheels for easy moving.", price: 12, category: "Camping", imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400", ownerContact: "salma@example.com", ownerName: "Salma", available: true, itemValue: 200 },
 
   // --- Party ---
-  { id: "p1", title: "Party Lights (LED String)", description: "20 meters of warm white LED lights. USB powered, indoor or outdoor.", price: 8, category: "Party", imageUrl: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400", ownerContact: "dana@example.com", ownerName: "Dana", available: true },
-  { id: "p2", title: "Karaoke Machine", description: "Wireless karaoke system with two microphones and built-in speaker.", price: 25, category: "Party", imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", ownerContact: "huda@example.com", ownerName: "Huda", available: true },
-  { id: "p3", title: "Inflatable Bounce House", description: "Kids bounce castle with slide. Electric pump included. Ages 3-10.", price: 70, category: "Party", imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400", ownerContact: "noura@example.com", ownerName: "Noura", available: true },
-  { id: "p4", title: "Folding Tables (Set of 3)", description: "Three 6-foot folding tables for parties, buffets, or gatherings.", price: 15, category: "Party", imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400", ownerContact: "saeed@example.com", ownerName: "Saeed", available: true },
-  { id: "p5", title: "Photo Booth Kit", description: "Props, backdrop, and ring light for a fun DIY photo booth at events.", price: 20, category: "Party", imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", ownerContact: "reem@example.com", ownerName: "Reem", available: true },
+  { id: "p1", title: "Party Lights (LED String)", description: "20 meters of warm white LED lights. USB powered, indoor or outdoor.", price: 8, category: "Party", imageUrl: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400", ownerContact: "dana@example.com", ownerName: "Dana", available: true, itemValue: 80 },
+  { id: "p2", title: "Karaoke Machine", description: "Wireless karaoke system with two microphones and built-in speaker.", price: 25, category: "Party", imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", ownerContact: "huda@example.com", ownerName: "Huda", available: true, itemValue: 600 },
+  { id: "p3", title: "Inflatable Bounce House", description: "Kids bounce castle with slide. Electric pump included. Ages 3-10.", price: 70, category: "Party", imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400", ownerContact: "noura@example.com", ownerName: "Noura", available: true, itemValue: 1500 },
+  { id: "p4", title: "Folding Tables (Set of 3)", description: "Three 6-foot folding tables for parties, buffets, or gatherings.", price: 15, category: "Party", imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400", ownerContact: "saeed@example.com", ownerName: "Saeed", available: true, itemValue: 300 },
+  { id: "p5", title: "Photo Booth Kit", description: "Props, backdrop, and ring light for a fun DIY photo booth at events.", price: 20, category: "Party", imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", ownerContact: "reem@example.com", ownerName: "Reem", available: true, itemValue: 450 },
 
   // --- Misc ---
-  { id: "m1", title: "Sewing Machine", description: "Portable electric sewing machine. Great for alterations and crafts.", price: 10, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400", ownerContact: "aisha@example.com", ownerName: "Aisha", available: true },
-  { id: "m2", title: "Baby Stroller", description: "Lightweight foldable stroller. Clean and in excellent condition.", price: 8, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400", ownerContact: "mariam@example.com", ownerName: "Mariam", available: true },
-  { id: "m3", title: "Carpet Cleaner Machine", description: "Deep clean carpets and upholstery. Easy to use with cleaning solution.", price: 22, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", ownerContact: "hassan@example.com", ownerName: "Hassan", available: true },
-  { id: "m4", title: "Stand-Up Paddleboard", description: "Inflatable SUP board with pump, paddle, and carry bag.", price: 30, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", ownerContact: "zayed@example.com", ownerName: "Zayed", available: true },
-  { id: "m5", title: "Telescope", description: "Beginner-friendly telescope for stargazing. Tripod included.", price: 15, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=400", ownerContact: "amna@example.com", ownerName: "Amna", available: true },
+  { id: "m1", title: "Sewing Machine", description: "Portable electric sewing machine. Great for alterations and crafts.", price: 10, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400", ownerContact: "aisha@example.com", ownerName: "Aisha", available: true, itemValue: 250 },
+  { id: "m2", title: "Baby Stroller", description: "Lightweight foldable stroller. Clean and in excellent condition.", price: 8, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400", ownerContact: "mariam@example.com", ownerName: "Mariam", available: true, itemValue: 400 },
+  { id: "m3", title: "Carpet Cleaner Machine", description: "Deep clean carpets and upholstery. Easy to use with cleaning solution.", price: 22, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", ownerContact: "hassan@example.com", ownerName: "Hassan", available: true, itemValue: 700 },
+  { id: "m4", title: "Stand-Up Paddleboard", description: "Inflatable SUP board with pump, paddle, and carry bag.", price: 30, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", ownerContact: "zayed@example.com", ownerName: "Zayed", available: true, itemValue: 1200 },
+  { id: "m5", title: "Telescope", description: "Beginner-friendly telescope for stargazing. Tripod included.", price: 15, category: "Misc", imageUrl: "https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=400", ownerContact: "amna@example.com", ownerName: "Amna", available: true, itemValue: 500 },
 ];
+
+// Calculate security deposit based on item value
+function getSecurityDeposit(itemValue) {
+  if (!itemValue || itemValue <= 300) return 100;
+  if (itemValue <= 1000) return 250;
+  return 500;
+}
 
 // -- Current filter --
 var chosenCategory = "All";
@@ -144,6 +151,7 @@ function renderItems() {
     html += '        <span class="item-price" data-testid="text-item-price-' + item.id + '">' + item.price + ' AED/day</span>';
     html += '        <span class="badge" data-testid="badge-item-category-' + item.id + '">' + item.category + '</span>';
     html += '      </div>';
+    html += '      <p class="deposit-note" data-testid="text-deposit-note-' + item.id + '">Security deposit: ' + getSecurityDeposit(item.itemValue) + ' AED (refundable)</p>';
     html += '    </div>';
     html += '  </div>';
     // Add to cart button for renters
@@ -182,6 +190,13 @@ function openDetail(itemId) {
   document.getElementById("detail-category").textContent = item.category;
   document.getElementById("detail-contact").textContent = item.ownerContact;
   document.getElementById("detail-status").textContent = item.available ? "Available" : "Rented Out";
+
+  // Show deposit info on detail page
+  var depositInfoEl = document.getElementById("detail-deposit");
+  if (depositInfoEl) {
+    var deposit = getSecurityDeposit(item.itemValue);
+    depositInfoEl.textContent = deposit + " AED";
+  }
 
   // Show add-to-cart button for renters
   var detailActions = document.getElementById("detail-actions");
@@ -273,15 +288,22 @@ function goToPayment(event) {
     return;
   }
 
-  // Calculate total to show on payment step
+  // Calculate total and deposit to show on payment step
   var cart = getCart();
-  var total = 0;
+  var rentalTotal = 0;
+  var depositTotal = 0;
   for (var i = 0; i < cart.length; i++) {
     var item = findItem(cart[i]);
-    if (item) total += item.price * days;
+    if (item) {
+      rentalTotal += item.price * days;
+      depositTotal += getSecurityDeposit(item.itemValue);
+    }
   }
+  var grandTotal = rentalTotal + depositTotal;
 
-  document.getElementById("payment-total").textContent = total;
+  document.getElementById("payment-total").textContent = rentalTotal;
+  document.getElementById("payment-deposit").textContent = depositTotal;
+  document.getElementById("payment-grand-total").textContent = grandTotal;
   document.getElementById("payment-days").textContent = days;
   document.getElementById("payment-count").textContent = cart.length;
   document.getElementById("checkout-msg").textContent = "";
@@ -386,11 +408,16 @@ function confirmCheckout(event) {
   setTimeout(function() {
     var days = parseInt(document.getElementById("checkout-days").value, 10);
     var cart = getCart();
-    var total = 0;
+    var rentalTotal = 0;
+    var depositTotal = 0;
     for (var i = 0; i < cart.length; i++) {
       var item = findItem(cart[i]);
-      if (item) total += item.price * days;
+      if (item) {
+        rentalTotal += item.price * days;
+        depositTotal += getSecurityDeposit(item.itemValue);
+      }
     }
+    var grandTotal = rentalTotal + depositTotal;
 
     // Save order to localStorage for renter-activity page
     var orders = [];
@@ -399,7 +426,10 @@ function confirmCheckout(event) {
       id: "order-" + Date.now(),
       items: cart.slice(),
       days: days,
-      total: total,
+      total: rentalTotal,
+      deposit: depositTotal,
+      grandTotal: grandTotal,
+      depositStatus: "Held",
       date: new Date().toLocaleDateString(),
       status: "Active",
       cardLast4: cardNumber.slice(-4)
@@ -415,7 +445,9 @@ function confirmCheckout(event) {
 
     var successEl = document.getElementById("checkout-success");
     successEl.style.display = "block";
-    document.getElementById("success-total").textContent = total;
+    document.getElementById("success-total").textContent = rentalTotal;
+    document.getElementById("success-deposit").textContent = depositTotal;
+    document.getElementById("success-grand-total").textContent = grandTotal;
     document.getElementById("success-days").textContent = days;
     document.getElementById("success-count").textContent = cart.length;
     document.getElementById("success-card").textContent = cardNumber.slice(-4);
@@ -478,9 +510,24 @@ function submitItem(event) {
   var category = document.getElementById("inp-category").value;
   var imageUrl = document.getElementById("inp-image").value.trim();
   var ownerContact = document.getElementById("inp-contact").value.trim();
+  var itemValue = parseInt(document.getElementById("inp-value").value, 10);
 
   if (!title || !description || !price || !category || !imageUrl || !ownerContact) {
     msgEl.textContent = "Please fill in all fields.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Image is required
+  if (!imageUrl) {
+    msgEl.textContent = "Please provide an image URL. Items cannot be listed without an image.";
+    msgEl.className = "form-msg error";
+    return;
+  }
+
+  // Item value is required
+  if (!itemValue || itemValue < 1) {
+    msgEl.textContent = "Please enter the item value in AED.";
     msgEl.className = "form-msg error";
     return;
   }
@@ -495,6 +542,7 @@ function submitItem(event) {
     ownerContact: ownerContact,
     ownerName: getName(),
     available: true,
+    itemValue: itemValue,
   };
   demoItems.unshift(newItem);
 

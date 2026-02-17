@@ -51,6 +51,18 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - Admin can see refund status on each dispute: "Refund Pending" (red) or "Refund Issued" (green)
 - Renter sees refund confirmation on their order history once processed
 
+## Security Deposit System
+- Deposits calculated based on item value:
+  - 0-300 AED item value: 100 AED deposit
+  - 301-1000 AED item value: 250 AED deposit
+  - 1001+ AED item value: 500 AED deposit
+- Item value visible only to owner and admin (not shown to renters)
+- Checkout shows breakdown: rental total + security deposit = grand total
+- Deposit stored in order with depositStatus ("Held" or "Refunded")
+- Owner can "Mark as Returned" on rented items to release deposit
+- Renter sees deposit status (Held/Refunded) in order history
+- getSecurityDeposit() function used in app.js, owner-dashboard.html, admin.html
+
 ## Renter Post-Checkout Actions
 - Raise Dispute: Select reason (damaged, not as described, missing parts, late delivery, other) + details
 - Cancel Rental: Confirmation prompt warns full payment still applies

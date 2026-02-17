@@ -171,17 +171,24 @@
       var in28Days = new Date(now.getTime() + 28 * 24 * 60 * 60 * 1000).toISOString();
       var expired3Days = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
 
+      // Calculate security deposit based on item value
+      function getSecurityDeposit(itemValue) {
+        if (!itemValue || itemValue <= 300) return 100;
+        if (itemValue <= 1000) return 250;
+        return 500;
+      }
+
       var ownerItems = [
-        { id: "ow1", title: "Power Drill Set", price: 10, imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", category: "Tools", status: "Available", paidUntil: in20Days },
-        { id: "ow2", title: "Circular Saw", price: 20, imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", category: "Tools", status: "Rented Out", paidUntil: in28Days },
-        { id: "ow3", title: "HD Projector", price: 30, imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", category: "Electronics", status: "Available", paidUntil: in5Days },
-        { id: "ow4", title: "Bluetooth Speaker", price: 15, imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", category: "Electronics", status: "Rented Out", paidUntil: in28Days },
-        { id: "ow5", title: "Camping Tent (4 Person)", price: 15, imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", category: "Camping", status: "Available", paidUntil: in20Days },
-        { id: "ow6", title: "Mountain Bike", price: 25, imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", category: "Camping", status: "Rented Out", paidUntil: in28Days },
-        { id: "ow7", title: "Karaoke Machine", price: 25, imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", category: "Party", status: "Available", paidUntil: expired3Days },
-        { id: "ow8", title: "Photo Booth Kit", price: 20, imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", category: "Party", status: "Rented Out", paidUntil: in20Days },
-        { id: "ow9", title: "Stand-Up Paddleboard", price: 30, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", category: "Misc", status: "Available", paidUntil: null },
-        { id: "ow10", title: "Carpet Cleaner Machine", price: 22, imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", category: "Misc", status: "Available", paidUntil: in20Days },
+        { id: "ow1", title: "Power Drill Set", price: 10, imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", category: "Tools", status: "Available", paidUntil: in20Days, itemValue: 200 },
+        { id: "ow2", title: "Circular Saw", price: 20, imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", category: "Tools", status: "Rented Out", paidUntil: in28Days, itemValue: 350 },
+        { id: "ow3", title: "HD Projector", price: 30, imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", category: "Electronics", status: "Available", paidUntil: in5Days, itemValue: 1200 },
+        { id: "ow4", title: "Bluetooth Speaker", price: 15, imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", category: "Electronics", status: "Rented Out", paidUntil: in28Days, itemValue: 400 },
+        { id: "ow5", title: "Camping Tent (4 Person)", price: 15, imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", category: "Camping", status: "Available", paidUntil: in20Days, itemValue: 500 },
+        { id: "ow6", title: "Mountain Bike", price: 25, imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", category: "Camping", status: "Rented Out", paidUntil: in28Days, itemValue: 1500 },
+        { id: "ow7", title: "Karaoke Machine", price: 25, imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", category: "Party", status: "Available", paidUntil: expired3Days, itemValue: 600 },
+        { id: "ow8", title: "Photo Booth Kit", price: 20, imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", category: "Party", status: "Rented Out", paidUntil: in20Days, itemValue: 450 },
+        { id: "ow9", title: "Stand-Up Paddleboard", price: 30, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", category: "Misc", status: "Available", paidUntil: null, itemValue: 1200 },
+        { id: "ow10", title: "Carpet Cleaner Machine", price: 22, imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", category: "Misc", status: "Available", paidUntil: in20Days, itemValue: 700 },
       ];
 
       // Load any saved edits from localStorage
@@ -253,6 +260,7 @@
           html += '  <div class="owner-item-info">';
           html += '    <strong>' + item.title + '</strong>';
           html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; <span class="badge ' + statusClass + '">' + item.status + '</span></p>';
+          html += '    <p class="owner-item-value" data-testid="text-value-' + item.id + '">Item Value: ' + (item.itemValue || 0) + ' AED &middot; Deposit: ' + getSecurityDeposit(item.itemValue) + ' AED</p>';
 
           // Show listing fee status
           if (isExpired) {
@@ -266,6 +274,9 @@
           html += '  </div>';
           html += '  <div class="owner-item-actions">';
           html += '    <button class="btn btn-outline btn-sm" data-testid="button-edit-' + item.id + '" onclick="openEditModal(\'' + item.id + '\')">Edit</button>';
+          if (item.status === "Rented Out") {
+            html += '    <button class="btn btn-primary btn-sm" data-testid="button-return-' + item.id + '" onclick="markAsReturned(\'' + item.id + '\')">Mark Returned</button>';
+          }
           if (isExpired || isExpiringSoon) {
             html += '    <button class="btn btn-primary btn-sm" data-testid="button-pay-' + item.id + '" onclick="openFeeModal(\'' + item.id + '\')">' + (isExpired ? 'Pay Fee' : 'Renew') + '</button>';
           } else {
@@ -413,6 +424,39 @@
           // Close after short delay
           setTimeout(function() { closeFeeModal(); }, 1200);
         }, 1000);
+      }
+
+      // -- Mark item as returned (releases deposit) --
+      function markAsReturned(itemId) {
+        if (!confirm("Mark this item as returned? The security deposit will be refunded to the renter.")) return;
+
+        for (var i = 0; i < ownerItems.length; i++) {
+          if (ownerItems[i].id === itemId) {
+            ownerItems[i].status = "Available";
+            break;
+          }
+        }
+
+        // Update any matching orders to refund the deposit
+        var orders = [];
+        try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+        for (var j = orders.length - 1; j >= 0; j--) {
+          if (orders[j].status === "Active" && orders[j].depositStatus === "Held") {
+            // Check if any item in this order matches the returned item
+            for (var k = 0; k < orders[j].items.length; k++) {
+              if (orders[j].items[k] === itemId) {
+                orders[j].depositStatus = "Refunded";
+                orders[j].depositRefundDate = new Date().toLocaleDateString();
+                break;
+              }
+            }
+          }
+        }
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        saveOwnerItems();
+        renderOwnerItems();
+        alert("Item marked as returned. Security deposit has been refunded.");
       }
 
       // -- Refund complaints --

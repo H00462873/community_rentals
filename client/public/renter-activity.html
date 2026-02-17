@@ -183,7 +183,18 @@
           html += '<div class="rental-item" data-testid="order-' + order.id + '">';
           html += '  <div class="rental-info">';
           html += '    <strong>' + itemNames.join(", ") + '</strong>';
-          html += '    <p>' + order.days + ' day(s) &middot; ' + order.total + ' AED total &middot; ' + order.date + '</p>';
+          html += '    <p>' + order.days + ' day(s) &middot; ' + order.total + ' AED rental &middot; ' + order.date + '</p>';
+
+          // Show deposit info if available
+          if (order.deposit) {
+            var depStatus = order.depositStatus || "Held";
+            var depBadgeClass = depStatus === "Refunded" ? "badge-green" : "badge-yellow";
+            html += '    <p class="order-deposit-info" data-testid="text-deposit-' + order.id + '">Deposit: ' + order.deposit + ' AED <span class="badge ' + depBadgeClass + '">' + depStatus + '</span></p>';
+            if (depStatus === "Refunded" && order.depositRefundDate) {
+              html += '    <p class="order-deposit-refund" data-testid="text-deposit-refund-' + order.id + '">Deposit refunded on ' + order.depositRefundDate + '</p>';
+            }
+          }
+
           html += '    ' + statusBadge;
 
           // Show dispute reason if exists
