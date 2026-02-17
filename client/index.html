@@ -2,14 +2,131 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Rentals - Rent & Share in Your Neighborhood</title>
+    <meta name="description" content="A simple community rental marketplace. List and find items to rent from your neighbors. Tools, electronics, camping gear and more." />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
+
+    <!-- ========== TOP NAV BAR ========== -->
+    <nav class="navbar" data-testid="navbar">
+      <div class="nav-inner">
+        <a href="#" class="logo" data-testid="link-home" onclick="showPage('home')">Community Rentals</a>
+        <div class="nav-buttons">
+          <button class="btn btn-outline" id="btn-my-items" data-testid="button-my-items" onclick="showPage('my-items')" style="display:none;">My Items</button>
+          <button class="btn btn-primary" id="btn-add" data-testid="button-add-item" onclick="showPage('add')" style="display:none;">+ List Item</button>
+          <button class="btn btn-primary" id="btn-login" data-testid="button-login" onclick="loginWithGoogle()">Sign In</button>
+          <div class="user-info" id="user-info" data-testid="user-info" style="display:none;">
+            <span id="user-name" data-testid="text-username"></span>
+            <button class="btn btn-outline btn-sm" id="btn-logout" data-testid="button-logout" onclick="logoutUser()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========== HOME PAGE ========== -->
+    <main id="page-home" class="page" data-testid="page-home">
+      <div class="hero">
+        <h1>Rent from your community</h1>
+        <p>Find tools, electronics, camping gear, and more from people near you. All prices in AED.</p>
+      </div>
+
+      <!-- Search + Filter -->
+      <div class="controls">
+        <input
+          type="search"
+          id="search-box"
+          data-testid="input-search"
+          class="search-input"
+          placeholder="Search items..."
+          oninput="filterItems()"
+        />
+        <div class="category-filters" data-testid="category-filters">
+          <button class="filter-btn active" data-testid="filter-all" onclick="pickCategory('All', this)">All</button>
+          <button class="filter-btn" data-testid="filter-tools" onclick="pickCategory('Tools', this)">Tools</button>
+          <button class="filter-btn" data-testid="filter-electronics" onclick="pickCategory('Electronics', this)">Electronics</button>
+          <button class="filter-btn" data-testid="filter-camping" onclick="pickCategory('Camping', this)">Camping</button>
+          <button class="filter-btn" data-testid="filter-party" onclick="pickCategory('Party', this)">Party</button>
+          <button class="filter-btn" data-testid="filter-misc" onclick="pickCategory('Misc', this)">Misc</button>
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div id="items-grid" class="items-grid" data-testid="items-grid">
+        <p class="loading-text" data-testid="text-loading">Loading items...</p>
+      </div>
+    </main>
+
+    <!-- ========== ITEM DETAIL PAGE ========== -->
+    <main id="page-detail" class="page" style="display:none;" data-testid="page-detail">
+      <button class="btn btn-outline back-btn" data-testid="button-back" onclick="showPage('home')">&larr; Back</button>
+      <div class="detail-card" data-testid="card-item-detail">
+        <img id="detail-img" data-testid="img-detail" class="detail-img" src="" alt="" />
+        <div class="detail-body">
+          <span id="detail-category" data-testid="badge-detail-category" class="badge"></span>
+          <h2 id="detail-title" data-testid="text-detail-title"></h2>
+          <p id="detail-desc" data-testid="text-detail-description" class="detail-desc"></p>
+          <p class="detail-price"><span id="detail-price" data-testid="text-detail-price"></span> AED / day</p>
+          <p class="detail-contact">Contact: <strong id="detail-contact" data-testid="text-detail-contact"></strong></p>
+          <span id="detail-status" data-testid="badge-detail-status" class="badge badge-green"></span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========== ADD ITEM PAGE ========== -->
+    <main id="page-add" class="page" style="display:none;" data-testid="page-add">
+      <h2>List a New Item</h2>
+      <form id="add-form" class="add-form" data-testid="form-add-item" onsubmit="submitItem(event)">
+        <label for="inp-title">Item Name</label>
+        <input type="text" id="inp-title" data-testid="input-title" placeholder="e.g. Power Drill" required />
+
+        <label for="inp-desc">Description</label>
+        <textarea id="inp-desc" data-testid="input-description" rows="3" placeholder="Tell people about your item..." required></textarea>
+
+        <label for="inp-price">Price per Day (AED)</label>
+        <input type="number" id="inp-price" data-testid="input-price" min="1" placeholder="e.g. 25" required />
+
+        <label for="inp-category">Category</label>
+        <select id="inp-category" data-testid="select-category" required>
+          <option value="">Pick a category</option>
+          <option value="Tools">Tools</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Camping">Camping</option>
+          <option value="Party">Party</option>
+          <option value="Misc">Misc</option>
+        </select>
+
+        <label for="inp-image">Image URL</label>
+        <input type="url" id="inp-image" data-testid="input-image-url" placeholder="https://example.com/photo.jpg" required />
+
+        <label for="inp-contact">Your Contact (email or phone)</label>
+        <input type="text" id="inp-contact" data-testid="input-contact" placeholder="e.g. ali@email.com" required />
+
+        <button type="submit" class="btn btn-primary btn-full" id="btn-submit" data-testid="button-submit-item">Add Item</button>
+        <p id="form-msg" data-testid="text-form-message" class="form-msg"></p>
+      </form>
+    </main>
+
+    <!-- ========== MY ITEMS PAGE ========== -->
+    <main id="page-my-items" class="page" style="display:none;" data-testid="page-my-items">
+      <h2>My Listed Items</h2>
+      <div id="my-items-grid" class="items-grid" data-testid="my-items-grid">
+        <p class="loading-text">Loading your items...</p>
+      </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" data-testid="footer">
+      <p>Community Rentals &mdash; Share more, buy less.</p>
+    </footer>
+
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- App Script -->
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
