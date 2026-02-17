@@ -697,7 +697,7 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 1.25rem;
-  max-width: 400px;
+  max-width: 480px;
 }
 
 .checkout-card h3 {
@@ -965,6 +965,207 @@ a { text-decoration: none; color: inherit; }
 .admin-item-info p {
   font-size: 0.78rem;
   color: #64748b;
+}
+
+/* ===========================
+   LISTING FEE INFO (Owner Dashboard)
+   =========================== */
+.fee-info-card {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.fee-info-title {
+  color: #15803d;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.fee-info-desc {
+  color: #475569;
+  font-size: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.fee-tiers {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fee-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.fee-category {
+  color: #475569;
+  font-weight: 500;
+}
+
+.fee-amount {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+/* Fee status on each item */
+.fee-status {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.fee-active {
+  color: #15803d;
+}
+
+.fee-warning {
+  color: #b45309;
+}
+
+.fee-expired {
+  color: #dc2626;
+}
+
+.owner-item-expired {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+/* Fee modal total line */
+.fee-total-line {
+  font-size: 0.95rem;
+  color: #0f766e;
+  margin-top: 0.5rem;
+}
+
+.fee-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.fee-summary p {
+  margin-top: 0.15rem;
+}
+
+/* ===========================
+   POLICY NOTICE (Checkout)
+   =========================== */
+.policy-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: #92400e;
+}
+
+.policy-notice strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+
+.policy-notice p {
+  margin-bottom: 0.35rem;
+}
+
+.policy-notice ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.policy-notice li {
+  margin-bottom: 0.25rem;
+  line-height: 1.45;
+}
+
+/* ===========================
+   ORDER ACTIONS (Renter Activity)
+   =========================== */
+.order-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.rental-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.order-dispute-info {
+  font-size: 0.78rem;
+  color: #b45309;
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+/* Modal select and textarea (for dispute modal) */
+.modal-card select,
+.modal-card textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+}
+
+.modal-card select:focus,
+.modal-card textarea:focus {
+  border-color: #0f766e;
+}
+
+/* ===========================
+   ADMIN CATEGORY SECTIONS
+   =========================== */
+.admin-category-filters {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.admin-category-section {
+  margin-bottom: 1rem;
+}
+
+.admin-category-header {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f766e;
+  padding: 0.5rem 0;
+  margin-bottom: 0.35rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.admin-category-count {
+  font-weight: 400;
+  color: #94a3b8;
+  font-size: 0.85rem;
 }
 
 /* ===========================

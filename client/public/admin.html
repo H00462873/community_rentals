@@ -142,9 +142,17 @@
         </table>
       </div>
 
-      <!-- All Items (admin can delete) -->
+      <!-- All Items (admin can delete) - organized by category -->
       <h3 class="section-title">All Listings</h3>
-      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Review all items on the platform. Remove inappropriate listings.</p>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Review all items on the platform. Filter by category or remove inappropriate listings.</p>
+      <div class="admin-category-filters" data-testid="admin-category-filters">
+        <button class="filter-btn active" data-testid="admin-filter-all" onclick="filterAdminCategory('All', this)">All</button>
+        <button class="filter-btn" data-testid="admin-filter-tools" onclick="filterAdminCategory('Tools', this)">Tools</button>
+        <button class="filter-btn" data-testid="admin-filter-electronics" onclick="filterAdminCategory('Electronics', this)">Electronics</button>
+        <button class="filter-btn" data-testid="admin-filter-camping" onclick="filterAdminCategory('Camping', this)">Camping</button>
+        <button class="filter-btn" data-testid="admin-filter-party" onclick="filterAdminCategory('Party', this)">Party</button>
+        <button class="filter-btn" data-testid="admin-filter-misc" onclick="filterAdminCategory('Misc', this)">Misc</button>
+      </div>
       <div id="admin-items-list" class="rental-list" data-testid="list-admin-items"></div>
     </main>
 
@@ -270,7 +278,18 @@
         renderDisputes();
       }
 
-      // Render admin items
+      // Current admin filter
+      var adminCategoryFilter = "All";
+
+      function filterAdminCategory(cat, btn) {
+        adminCategoryFilter = cat;
+        var buttons = document.querySelectorAll(".admin-category-filters .filter-btn");
+        for (var b = 0; b < buttons.length; b++) { buttons[b].classList.remove("active"); }
+        btn.classList.add("active");
+        renderAdminItems();
+      }
+
+      // Render admin items grouped by category
       function renderAdminItems() {
         var listEl = document.getElementById("admin-items-list");
         document.getElementById("stat-items").textContent = adminItems.length;
@@ -280,16 +299,43 @@
           return;
         }
 
+        // Filter items
+        var filtered = adminItems;
+        if (adminCategoryFilter !== "All") {
+          filtered = adminItems.filter(function(item) {
+            return item.category === adminCategoryFilter;
+          });
+        }
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<p class="empty-text">No items in this category.</p>';
+          return;
+        }
+
+        // Group by category
+        var categories = ["Tools", "Electronics", "Camping", "Party", "Misc"];
         var html = "";
-        for (var i = 0; i < adminItems.length; i++) {
-          var item = adminItems[i];
-          html += '<div class="admin-item-row" data-testid="admin-item-' + item.id + '">';
-          html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" class="cart-thumb" onerror="this.src=\'https://placehold.co/45x45?text=?\'" />';
-          html += '  <div class="admin-item-info">';
-          html += '    <strong>' + item.title + '</strong>';
-          html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; by ' + item.owner + '</p>';
-          html += '  </div>';
-          html += '  <button class="btn btn-danger btn-sm" data-testid="button-admin-delete-' + item.id + '" onclick="adminDeleteItem(\'' + item.id + '\')">Delete</button>';
+
+        for (var c = 0; c < categories.length; c++) {
+          var cat = categories[c];
+          var catItems = filtered.filter(function(item) { return item.category === cat; });
+          if (catItems.length === 0) continue;
+
+          html += '<div class="admin-category-section" data-testid="section-category-' + cat.toLowerCase() + '">';
+          html += '  <h4 class="admin-category-header" data-testid="header-category-' + cat.toLowerCase() + '">' + cat + ' <span class="admin-category-count">(' + catItems.length + ')</span></h4>';
+
+          for (var i = 0; i < catItems.length; i++) {
+            var item = catItems[i];
+            html += '<div class="admin-item-row" data-testid="admin-item-' + item.id + '">';
+            html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" class="cart-thumb" onerror="this.src=\'https://placehold.co/45x45?text=?\'" />';
+            html += '  <div class="admin-item-info">';
+            html += '    <strong>' + item.title + '</strong>';
+            html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; by ' + item.owner + '</p>';
+            html += '  </div>';
+            html += '  <button class="btn btn-danger btn-sm" data-testid="button-admin-delete-' + item.id + '" onclick="adminDeleteItem(\'' + item.id + '\')">Delete</button>';
+            html += '</div>';
+          }
+
           html += '</div>';
         }
         listEl.innerHTML = html;

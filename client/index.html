@@ -111,6 +111,17 @@
         <!-- Checkout form (2 steps: rental days, then payment) -->
         <div id="checkout-section" class="checkout-card" style="display:none;" data-testid="section-checkout">
 
+          <!-- No-refund policy notice -->
+          <div class="policy-notice" data-testid="notice-no-refund">
+            <strong>Important - Please Read Before Checkout</strong>
+            <p>By proceeding with this rental, you agree to the following terms:</p>
+            <ul>
+              <li>Once a booking is confirmed and payment is made, <strong>you must pay the full rental amount</strong> even if you choose to cancel.</li>
+              <li>Cancellations do not qualify for a refund as the item is reserved for your rental period.</li>
+              <li>If the item is damaged or not as described, you may raise a dispute through your "My Rentals" page after checkout.</li>
+            </ul>
+          </div>
+
           <!-- Step 1: Rental duration -->
           <div id="rental-step" data-testid="step-rental">
             <h3>Step 1: Rental Duration</h3>

@@ -50,8 +50,24 @@
         </div>
       </div>
 
+      <!-- Listing Fee Info -->
+      <div class="fee-info-card" data-testid="card-listing-fees">
+        <h3 class="fee-info-title">Listing Fees</h3>
+        <p class="fee-info-desc">Each listing stays active for <strong>30 days</strong> from payment. You can pay in advance to extend.</p>
+        <div class="fee-tiers">
+          <div class="fee-tier" data-testid="fee-tier-electronics">
+            <span class="fee-category">Electronics</span>
+            <span class="fee-amount">50 AED/month</span>
+          </div>
+          <div class="fee-tier" data-testid="fee-tier-other">
+            <span class="fee-category">Tools, Camping, Party, Misc</span>
+            <span class="fee-amount">25 AED/month</span>
+          </div>
+        </div>
+      </div>
+
       <h3 class="section-title">Your Listed Items</h3>
-      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Click Edit to change price or image. Click Delete to remove a listing.</p>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">Click Edit to change price or image. Pay the listing fee to keep items active. Listings expire after 30 days.</p>
       <div id="owner-items-list" class="rental-list" data-testid="list-owner-items"></div>
     </main>
 
@@ -76,6 +92,29 @@
       </div>
     </div>
 
+    <!-- Pay Listing Fee Modal -->
+    <div id="fee-modal" class="modal-overlay" style="display:none;" data-testid="modal-listing-fee">
+      <div class="modal-card" data-testid="card-fee-modal">
+        <h3>Pay Listing Fee</h3>
+        <p id="fee-item-name" data-testid="text-fee-item-name" style="font-weight:600; margin-bottom:0.5rem;"></p>
+        <div class="fee-summary" data-testid="fee-summary">
+          <p>Category: <strong id="fee-item-category" data-testid="text-fee-category"></strong></p>
+          <p>Fee: <strong id="fee-item-amount" data-testid="text-fee-amount"></strong> AED per month</p>
+        </div>
+        <form onsubmit="payListingFee(event)">
+          <label for="fee-months">How many months to pay?</label>
+          <input type="number" id="fee-months" data-testid="input-fee-months" min="1" max="12" value="1" required onchange="updateFeeTotal()" oninput="updateFeeTotal()" />
+          <p class="fee-total-line">Total: <strong id="fee-total-display" data-testid="text-fee-total">0</strong> AED</p>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" id="btn-pay-fee" data-testid="button-pay-fee">Pay Now</button>
+            <button type="button" class="btn btn-outline" data-testid="button-cancel-fee" onclick="closeFeeModal()">Cancel</button>
+          </div>
+          <p id="fee-msg" data-testid="text-fee-msg" class="form-msg"></p>
+        </form>
+      </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer" data-testid="footer">
       <p>Community Rentals &mdash; Share more, buy less.</p>
@@ -88,18 +127,39 @@
       document.getElementById("owner-name").textContent = getName();
       document.getElementById("user-name").textContent = getName();
 
+      // Get listing fee based on category
+      function getListingFee(category) {
+        return category === "Electronics" ? 50 : 25;
+      }
+
+      // Get days remaining until expiry
+      function getDaysLeft(paidUntil) {
+        if (!paidUntil) return 0;
+        var now = new Date();
+        var expiry = new Date(paidUntil);
+        var diff = Math.ceil((expiry - now) / (1000 * 60 * 60 * 24));
+        return diff > 0 ? diff : 0;
+      }
+
       // Owner's demo items (spread across categories like a real owner)
+      // paidUntil: date string when listing fee expires (null = not yet paid)
+      var now = new Date();
+      var in20Days = new Date(now.getTime() + 20 * 24 * 60 * 60 * 1000).toISOString();
+      var in5Days = new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000).toISOString();
+      var in28Days = new Date(now.getTime() + 28 * 24 * 60 * 60 * 1000).toISOString();
+      var expired3Days = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
+
       var ownerItems = [
-        { id: "ow1", title: "Power Drill Set", price: 10, imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", category: "Tools", status: "Available" },
-        { id: "ow2", title: "Circular Saw", price: 20, imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", category: "Tools", status: "Rented Out" },
-        { id: "ow3", title: "HD Projector", price: 30, imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", category: "Electronics", status: "Available" },
-        { id: "ow4", title: "Bluetooth Speaker", price: 15, imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", category: "Electronics", status: "Rented Out" },
-        { id: "ow5", title: "Camping Tent (4 Person)", price: 15, imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", category: "Camping", status: "Available" },
-        { id: "ow6", title: "Mountain Bike", price: 25, imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", category: "Camping", status: "Rented Out" },
-        { id: "ow7", title: "Karaoke Machine", price: 25, imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", category: "Party", status: "Available" },
-        { id: "ow8", title: "Photo Booth Kit", price: 20, imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", category: "Party", status: "Rented Out" },
-        { id: "ow9", title: "Stand-Up Paddleboard", price: 30, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", category: "Misc", status: "Available" },
-        { id: "ow10", title: "Carpet Cleaner Machine", price: 22, imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", category: "Misc", status: "Available" },
+        { id: "ow1", title: "Power Drill Set", price: 10, imageUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400", category: "Tools", status: "Available", paidUntil: in20Days },
+        { id: "ow2", title: "Circular Saw", price: 20, imageUrl: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=400", category: "Tools", status: "Rented Out", paidUntil: in28Days },
+        { id: "ow3", title: "HD Projector", price: 30, imageUrl: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400", category: "Electronics", status: "Available", paidUntil: in5Days },
+        { id: "ow4", title: "Bluetooth Speaker", price: 15, imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400", category: "Electronics", status: "Rented Out", paidUntil: in28Days },
+        { id: "ow5", title: "Camping Tent (4 Person)", price: 15, imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400", category: "Camping", status: "Available", paidUntil: in20Days },
+        { id: "ow6", title: "Mountain Bike", price: 25, imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400", category: "Camping", status: "Rented Out", paidUntil: in28Days },
+        { id: "ow7", title: "Karaoke Machine", price: 25, imageUrl: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400", category: "Party", status: "Available", paidUntil: expired3Days },
+        { id: "ow8", title: "Photo Booth Kit", price: 20, imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400", category: "Party", status: "Rented Out", paidUntil: in20Days },
+        { id: "ow9", title: "Stand-Up Paddleboard", price: 30, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400", category: "Misc", status: "Available", paidUntil: null },
+        { id: "ow10", title: "Carpet Cleaner Machine", price: 22, imageUrl: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400", category: "Misc", status: "Available", paidUntil: in20Days },
       ];
 
       // Load any saved edits from localStorage
@@ -161,14 +221,34 @@
         for (var i = 0; i < ownerItems.length; i++) {
           var item = ownerItems[i];
           var statusClass = item.status === "Rented Out" ? "badge-green" : "";
-          html += '<div class="owner-item" data-testid="owner-item-' + item.id + '">';
+          var daysLeft = getDaysLeft(item.paidUntil);
+          var fee = getListingFee(item.category);
+          var isExpired = !item.paidUntil || daysLeft === 0;
+          var isExpiringSoon = daysLeft > 0 && daysLeft <= 7;
+
+          html += '<div class="owner-item ' + (isExpired ? 'owner-item-expired' : '') + '" data-testid="owner-item-' + item.id + '">';
           html += '  <img src="' + item.imageUrl + '" alt="' + item.title + '" class="owner-item-thumb" onerror="this.src=\'https://placehold.co/60x60?text=?\'" />';
           html += '  <div class="owner-item-info">';
           html += '    <strong>' + item.title + '</strong>';
           html += '    <p>' + item.price + ' AED/day &middot; ' + item.category + ' &middot; <span class="badge ' + statusClass + '">' + item.status + '</span></p>';
+
+          // Show listing fee status
+          if (isExpired) {
+            html += '    <p class="fee-status fee-expired" data-testid="fee-status-' + item.id + '">Listing expired - Pay ' + fee + ' AED to reactivate</p>';
+          } else if (isExpiringSoon) {
+            html += '    <p class="fee-status fee-warning" data-testid="fee-status-' + item.id + '">Expires in ' + daysLeft + ' day(s) - Renew soon!</p>';
+          } else {
+            html += '    <p class="fee-status fee-active" data-testid="fee-status-' + item.id + '">Active - ' + daysLeft + ' day(s) remaining</p>';
+          }
+
           html += '  </div>';
           html += '  <div class="owner-item-actions">';
           html += '    <button class="btn btn-outline btn-sm" data-testid="button-edit-' + item.id + '" onclick="openEditModal(\'' + item.id + '\')">Edit</button>';
+          if (isExpired || isExpiringSoon) {
+            html += '    <button class="btn btn-primary btn-sm" data-testid="button-pay-' + item.id + '" onclick="openFeeModal(\'' + item.id + '\')">' + (isExpired ? 'Pay Fee' : 'Renew') + '</button>';
+          } else {
+            html += '    <button class="btn btn-outline btn-sm" data-testid="button-pay-' + item.id + '" onclick="openFeeModal(\'' + item.id + '\')">Pay Ahead</button>';
+          }
           html += '    <button class="btn btn-danger btn-sm" data-testid="button-delete-' + item.id + '" onclick="deleteItem(\'' + item.id + '\')">Delete</button>';
           html += '  </div>';
           html += '</div>';
@@ -236,6 +316,81 @@
 
         saveOwnerItems();
         renderOwnerItems();
+      }
+
+      // -- Fee modal --
+      var feeItemId = null;
+      var feePerMonth = 0;
+
+      function openFeeModal(itemId) {
+        feeItemId = itemId;
+        var item = null;
+        for (var i = 0; i < ownerItems.length; i++) {
+          if (ownerItems[i].id === itemId) { item = ownerItems[i]; break; }
+        }
+        if (!item) return;
+
+        feePerMonth = getListingFee(item.category);
+        document.getElementById("fee-item-name").textContent = item.title;
+        document.getElementById("fee-item-category").textContent = item.category;
+        document.getElementById("fee-item-amount").textContent = feePerMonth;
+        document.getElementById("fee-months").value = 1;
+        document.getElementById("fee-msg").textContent = "";
+        updateFeeTotal();
+        document.getElementById("fee-modal").style.display = "flex";
+      }
+
+      function closeFeeModal() {
+        document.getElementById("fee-modal").style.display = "none";
+        feeItemId = null;
+      }
+
+      function updateFeeTotal() {
+        var months = parseInt(document.getElementById("fee-months").value, 10) || 1;
+        document.getElementById("fee-total-display").textContent = feePerMonth * months;
+      }
+
+      function payListingFee(event) {
+        event.preventDefault();
+        if (!feeItemId) return;
+
+        var months = parseInt(document.getElementById("fee-months").value, 10);
+        if (!months || months < 1) {
+          document.getElementById("fee-msg").textContent = "Enter at least 1 month.";
+          document.getElementById("fee-msg").className = "form-msg error";
+          return;
+        }
+
+        // Show processing
+        var payBtn = document.getElementById("btn-pay-fee");
+        payBtn.disabled = true;
+        payBtn.textContent = "Processing...";
+
+        setTimeout(function() {
+          // Extend listing by months * 30 days
+          for (var i = 0; i < ownerItems.length; i++) {
+            if (ownerItems[i].id === feeItemId) {
+              var currentExpiry = ownerItems[i].paidUntil ? new Date(ownerItems[i].paidUntil) : new Date();
+              // If already expired, start from now
+              if (currentExpiry < new Date()) currentExpiry = new Date();
+              var newExpiry = new Date(currentExpiry.getTime() + months * 30 * 24 * 60 * 60 * 1000);
+              ownerItems[i].paidUntil = newExpiry.toISOString();
+              break;
+            }
+          }
+
+          saveOwnerItems();
+          renderOwnerItems();
+
+          // Show success
+          payBtn.disabled = false;
+          payBtn.textContent = "Pay Now";
+          document.getElementById("fee-msg").textContent = "Payment successful! Listing extended by " + months + " month(s).";
+          document.getElementById("fee-msg").className = "form-msg success";
+
+          // Close after short delay
+          setTimeout(function() { closeFeeModal(); }, 1200);
+        }, 1000);
       }
 
       // Init

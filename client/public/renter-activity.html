@@ -51,10 +51,39 @@
       </div>
 
       <h3 class="section-title">Your Orders</h3>
+      <p class="dashboard-desc" style="margin-bottom:0.75rem;">After checkout, you can raise a dispute if there's an issue or cancel the rental (full payment still applies).</p>
       <div id="orders-list" class="rental-list" data-testid="list-orders">
         <p class="empty-text" id="orders-empty" data-testid="text-orders-empty" style="display:none;">No orders yet. Browse items and rent something!</p>
       </div>
     </main>
+
+    <!-- Raise Dispute Modal -->
+    <div id="dispute-modal" class="modal-overlay" style="display:none;" data-testid="modal-raise-dispute">
+      <div class="modal-card" data-testid="card-dispute-modal">
+        <h3>Raise a Dispute</h3>
+        <p id="dispute-order-info" data-testid="text-dispute-order-info" style="font-weight:500; margin-bottom:0.75rem;"></p>
+        <form onsubmit="submitDispute(event)">
+          <label for="dispute-reason">Reason for Dispute</label>
+          <select id="dispute-reason" data-testid="select-dispute-reason" required>
+            <option value="">Select a reason</option>
+            <option value="Item damaged">Item was damaged</option>
+            <option value="Not as described">Item not as described / advertised</option>
+            <option value="Item missing parts">Item was missing parts or accessories</option>
+            <option value="Late delivery">Item delivered late</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="dispute-details">Details (describe the issue)</label>
+          <textarea id="dispute-details" data-testid="input-dispute-details" rows="3" placeholder="Please describe what happened..." required></textarea>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" data-testid="button-submit-dispute">Submit Dispute</button>
+            <button type="button" class="btn btn-outline" data-testid="button-cancel-dispute" onclick="closeDisputeModal()">Cancel</button>
+          </div>
+          <p id="dispute-msg" data-testid="text-dispute-msg" class="form-msg"></p>
+        </form>
+      </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer" data-testid="footer">
@@ -140,16 +169,135 @@
           for (var j = 0; j < order.items.length; j++) {
             itemNames.push(findItemName(order.items[j]));
           }
-          var statusClass = order.status === "Active" ? "badge-green" : "";
+          var statusBadge = "";
+          if (order.status === "Active") {
+            statusBadge = '<span class="badge badge-green">Active</span>';
+          } else if (order.status === "Cancelled") {
+            statusBadge = '<span class="badge badge-red">Cancelled (Paid)</span>';
+          } else if (order.status === "Dispute Raised") {
+            statusBadge = '<span class="badge badge-yellow">Dispute Raised</span>';
+          } else {
+            statusBadge = '<span class="badge">' + order.status + '</span>';
+          }
+
           html += '<div class="rental-item" data-testid="order-' + order.id + '">';
           html += '  <div class="rental-info">';
           html += '    <strong>' + itemNames.join(", ") + '</strong>';
           html += '    <p>' + order.days + ' day(s) &middot; ' + order.total + ' AED total &middot; ' + order.date + '</p>';
-          html += '    <span class="badge ' + statusClass + '">' + order.status + '</span>';
+          html += '    ' + statusBadge;
+
+          // Show dispute reason if exists
+          if (order.disputeReason) {
+            html += '    <p class="order-dispute-info" data-testid="text-dispute-info-' + order.id + '">Dispute: ' + order.disputeReason + '</p>';
+          }
+
           html += '  </div>';
+
+          // Action buttons for active orders only
+          if (order.status === "Active") {
+            html += '  <div class="order-actions" data-testid="actions-' + order.id + '">';
+            html += '    <button class="btn btn-outline btn-sm" data-testid="button-dispute-' + order.id + '" onclick="openDisputeModal(\'' + order.id + '\')">Raise Dispute</button>';
+            html += '    <button class="btn btn-danger-outline btn-sm" data-testid="button-cancel-' + order.id + '" onclick="cancelOrder(\'' + order.id + '\')">Cancel Rental</button>';
+            html += '  </div>';
+          }
+
           html += '</div>';
         }
         listEl.innerHTML = html;
+      }
+
+      // -- Cancel rental --
+      function cancelOrder(orderId) {
+        if (!confirm("Are you sure you want to cancel this rental?\n\nPlease note: You must still pay the full rental amount. No refund will be given as the item was reserved for your booking period.")) return;
+
+        var orders = [];
+        try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === orderId) {
+            orders[i].status = "Cancelled";
+            break;
+          }
+        }
+
+        localStorage.setItem("orders", JSON.stringify(orders));
+        loadOrders();
+      }
+
+      // -- Raise dispute --
+      var disputeOrderId = null;
+
+      function openDisputeModal(orderId) {
+        disputeOrderId = orderId;
+        var orders = [];
+        try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+
+        var order = null;
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === orderId) { order = orders[i]; break; }
+        }
+        if (!order) return;
+
+        var itemNames = [];
+        for (var j = 0; j < order.items.length; j++) {
+          itemNames.push(findItemName(order.items[j]));
+        }
+
+        document.getElementById("dispute-order-info").textContent = "Order: " + itemNames.join(", ") + " (" + order.total + " AED)";
+        document.getElementById("dispute-reason").value = "";
+        document.getElementById("dispute-details").value = "";
+        document.getElementById("dispute-msg").textContent = "";
+        document.getElementById("dispute-modal").style.display = "flex";
+      }
+
+      function closeDisputeModal() {
+        document.getElementById("dispute-modal").style.display = "none";
+        disputeOrderId = null;
+      }
+
+      function submitDispute(event) {
+        event.preventDefault();
+        if (!disputeOrderId) return;
+
+        var reason = document.getElementById("dispute-reason").value;
+        var details = document.getElementById("dispute-details").value.trim();
+
+        if (!reason) {
+          document.getElementById("dispute-msg").textContent = "Please select a reason.";
+          document.getElementById("dispute-msg").className = "form-msg error";
+          return;
+        }
+
+        if (!details || details.length < 10) {
+          document.getElementById("dispute-msg").textContent = "Please provide more details (at least 10 characters).";
+          document.getElementById("dispute-msg").className = "form-msg error";
+          return;
+        }
+
+        // Update order status and save dispute info
+        var orders = [];
+        try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch(e) {}
+
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === disputeOrderId) {
+            orders[i].status = "Dispute Raised";
+            orders[i].disputeReason = reason;
+            orders[i].disputeDetails = details;
+            break;
+          }
+        }
+
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        document.getElementById("dispute-msg").textContent = "Dispute submitted! Our admin team will review it.";
+        document.getElementById("dispute-msg").className = "form-msg success";
+
+        // Refresh list immediately behind modal, then close modal after short delay
+        loadOrders();
+
+        setTimeout(function() {
+          closeDisputeModal();
+        }, 1200);
       }
 
       loadOrders();

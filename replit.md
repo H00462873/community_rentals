@@ -15,9 +15,9 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - `client/public/js/auth.js` - Shared auth functions (login, logout, role checks, navbar updates)
 - `client/public/js/app.js` - Home page logic (items display, search, category filters, cart, checkout)
 - `client/public/login.html` - Login page with demo accounts
-- `client/public/renter-activity.html` - Renter dashboard with order history (role-protected)
-- `client/public/owner-dashboard.html` - Owner dashboard with edit/delete items (role-protected)
-- `client/public/admin.html` - Admin panel with disputes + moderation (role-protected)
+- `client/public/renter-activity.html` - Renter dashboard with order history, raise disputes, cancel rentals (role-protected)
+- `client/public/owner-dashboard.html` - Owner dashboard with edit/delete items, listing fee management (role-protected)
+- `client/public/admin.html` - Admin panel with disputes + moderation, items grouped by category (role-protected)
 - `client/src/main.js` - Intentionally empty (legacy file, app uses public/js/ instead)
 
 ## Demo Accounts
@@ -32,16 +32,29 @@ A simple community rental marketplace built with plain HTML, CSS, and vanilla Ja
 - Role-based page access (renter, owner, admin)
 - Add new rental items (owner/admin only)
 - Categories: Tools, Electronics, Camping, Party, Misc
-- **Renter**: Cart system (add/remove items), checkout with rental duration, order history
-- **Owner**: Edit items (price, image via modal), delete own listings
-- **Admin**: Resolve/dismiss disputes, delete any listing (moderation)
+- **Renter**: Cart system (add/remove items), checkout with rental duration and demo payment form, order history, raise disputes, cancel rentals (no refund policy)
+- **Owner**: Edit items (price, image via modal), delete own listings, listing fee system (50 AED/month Electronics, 25 AED/month others), 30-day listing expiry, pay in advance
+- **Admin**: Resolve/dismiss disputes, delete any listing (moderation), listings organized by category with filter buttons
+
+## Listing Fee System
+- Electronics category: 50 AED per month
+- All other categories (Tools, Camping, Party, Misc): 25 AED per month
+- Each listing stays active for 30 days from payment
+- Owners can pay in advance (multiple months) to extend
+- Expired listings show red status; expiring soon (<=7 days) shows warning
+- Fee payment via modal with simulated processing
+
+## Renter Post-Checkout Actions
+- Raise Dispute: Select reason (damaged, not as described, missing parts, late delivery, other) + details
+- Cancel Rental: Confirmation prompt warns full payment still applies
+- Pre-checkout policy notice warns renters about no-refund cancellation policy
 
 ## localStorage Keys
 - `isLoggedIn`, `role`, `email`, `name` - Auth state
 - `cart` - Array of item IDs in cart (renter)
-- `orders` - Array of order objects (renter checkout history)
+- `orders` - Array of order objects (renter checkout history, includes dispute/cancel status)
 - `customItems` - Items added by owners
-- `ownerItems` - Owner's item list with edits
+- `ownerItems` - Owner's item list with edits and paidUntil dates
 - `adminDisputes` - Dispute states
 - `adminItemsList` - Admin's view of all items
 
